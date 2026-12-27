@@ -68,18 +68,18 @@ const blindValidationFail = () => {
 </script>
 
 <template>
-  <div class="card pe-0 me-0 m-2">
-    <div class="list-group list-group-flush">
-      <div class="list-group-item pb-0">
-        <div class="row">
+  <div class="card tc-hud-card h-100">
+    <div class="list-group list-group-flush h-100">
+      <div class="list-group-item py-2 px-3">
+        <div class="d-flex align-items-center justify-content-between gap-2">
           <!-- team-name class used by unknown sides switcher -->
           <div
-            class="col me-auto card-title ps-md-2 ps-1"
+            class="card-title mb-0 fw-semibold"
             v-html="team.name"
           />
-          <div class="col-auto card-subtitle text-muted text-end pt-2 pe-md-2 pe-1">
-            <h6>{{ team.position }}</h6>
-          </div>
+          <span class="tc-pixel-badge tc-pixel-badge-forest flex-shrink-0">
+            {{ team.position }}
+          </span>
         </div>
       </div>
 
@@ -99,34 +99,38 @@ const blindValidationFail = () => {
         @blind-validation-fail="blindValidationFail"
       />
 
-      <div class="list-group-item">
-        <div class="row">
-          <div class="col offset-md-2 mb-0 pe-md-2 pe-1 ps-1">
-            <div class="btn-group d-flex">
+      <div class="list-group-item mt-auto py-2 px-3">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <div class="btn-group btn-group-sm d-flex">
               <button
                 tabindex="-1"
-                class="btn btn-outline-secondary btn-no-hover"
+                type="button"
+                class="btn btn-outline-secondary btn-no-hover tc-pixel-font tc-readout-label"
                 readonly
               >
-                R<span class="d-none d-md-inline">ank</span>
+                R<span class="d-none d-sm-inline">ank</span>
               </button>
               <button
                 tabindex="-1"
-                :class="['btn btn-no-hover flex-grow-1 font-monospace border-right-0 ', rankClasses[teamRank]]"
+                type="button"
+                :class="['btn btn-no-hover flex-grow-1 tc-mono border-end-0 fw-semibold', rankClasses[teamRank]]"
                 readonly
               >
                 {{ rankLabels[teamRank] }}
               </button>
               <button
                 tabindex="-1"
-                class="btn btn-outline-secondary btn-no-hover"
+                type="button"
+                class="btn btn-outline-secondary btn-no-hover tc-pixel-font tc-readout-label"
                 readonly
               >
-                M<span class="d-none d-md-inline">argin</span>
+                M<span class="d-none d-sm-inline">argin</span>
               </button>
               <button
                 tabindex="-1"
-                :class="['btn btn-no-hover flex-grow-1 font-monospace', rankClasses[teamRank]]"
+                type="button"
+                :class="['btn btn-no-hover flex-grow-1 tc-mono fw-semibold', rankClasses[teamRank]]"
                 readonly
               >
                 <span v-if="teamMargin >= 0">+</span>{{ teamMargin }}
@@ -134,10 +138,11 @@ const blindValidationFail = () => {
             </div>
           </div>
 
-          <div class="col-3 form-group pe-1 ps-1">
+          <div class="col-3">
             <button
               tabindex="-1"
-              :class="['btn btn-block btn-no-hover', rankClasses[teamRank]]"
+              type="button"
+              :class="['btn btn-sm w-100 btn-no-hover tc-mono fw-bold', rankClasses[teamRank]]"
               readonly
             >
               {{ teamPoints }}
@@ -148,3 +153,10 @@ const blindValidationFail = () => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.tc-readout-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+</style>

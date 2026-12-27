@@ -2,192 +2,229 @@
 {% load static %}
 {% load debate_tags i18n %}
 
-{% block head-title %}<span class="emoji">📊</span>{% trans "Standings" %}{% endblock %}
+{% block head-title %}{% trans "Standings" %}{% endblock %}
 {% block page-title %}{% trans "Standings" %}{% endblock %}
 
 {% block standings_active %}active{% endblock %}
 
 {% block content %}
 
-<div class="card-columns">
+<div class="tc-cmd-grid">
 
-  <div class="card">
-    <!-- List group -->
+  <section class="tc-hud-card card h-100">
+    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+      <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+        <i data-icon="trending-up"></i>
+        {% trans "Top Speaks" %}
+      </h5>
+      <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{% trans "HIGH" %}</span>
+    </div>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">
-        <h5 class="card-title mb-0">{% trans "Top Speaks" %}</h5>
-      </li>
       {% for top_speak in top_speaks %}
-        <li class="list-group-item">
-          {% blocktrans trimmed with speaker=top_speak.speaker round=top_speak.debate_team.debate.round.abbreviation %}
-          {{ speaker }} in {{ round }}
-          {% endblocktrans %}
-          <span class="badge text-bg-secondary float-end">{{ top_speak.score|floatformat }}</span>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+          <span class="text-break">
+            {% blocktrans trimmed with speaker=top_speak.speaker round=top_speak.debate_team.debate.round.abbreviation %}
+              {{ speaker }} in {{ round }}
+            {% endblocktrans %}
+          </span>
+          <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font tc-mono flex-shrink-0">{{ top_speak.score|floatformat }}</span>
         </li>
       {% empty %}
-        <li class="list-group-item">{% trans "No data yet" %}</li>
+        <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
       {% endfor %}
     </ul>
-  </div>
+  </section>
 
-  <div class="card">
-    <!-- List group -->
+  <section class="tc-hud-card card h-100">
+    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+      <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+        <i data-icon="chart-no-axes-column"></i>
+        {% trans "Bottom Speaks" %}
+      </h5>
+      <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "LOW" %}</span>
+    </div>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">
-        <h5 class="card-title mb-0">{% trans "Bottom Speaks" %}</h5>
-      </li>
       {% for bottom_speak in bottom_speaks %}
-        <li class="list-group-item">
-          {% blocktrans trimmed with speaker=bottom_speak.speaker round=bottom_speak.debate_team.debate.round.abbreviation %}
-          {{ speaker }} in {{ round }}
-          {% endblocktrans %}
-          <span class="badge text-bg-secondary float-end">{{ bottom_speak.score|floatformat }}</span>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+          <span class="text-break">
+            {% blocktrans trimmed with speaker=bottom_speak.speaker round=bottom_speak.debate_team.debate.round.abbreviation %}
+              {{ speaker }} in {{ round }}
+            {% endblocktrans %}
+          </span>
+          <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font tc-mono flex-shrink-0">{{ bottom_speak.score|floatformat }}</span>
         </li>
       {% empty %}
-      <li class="list-group-item">{% trans "No data yet" %}</li>{% endfor %}
+        <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
+      {% endfor %}
     </ul>
-  </div>
+  </section>
 
   {% if top_margins %}
-    <div class="card">
-      <!-- List group -->
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="award"></i>
+          {% trans "Largest Margins" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{% trans "MAX" %}</span>
+      </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">
-          <h5 class="card-title mb-0">{% trans "Largest Margins" %}</h5>
-        </li>
         {% for top_margin in top_margins %}
-          <li class="list-group-item">
-            {% blocktrans trimmed with team=top_margin.debate_team.team.short_name opp=top_margin.debate_team.opponent.team.short_name round=top_margin.debate_team.debate.round.abbreviation %}
-            {{ team }} vs {{ opp }} in {{ round }}
-            {% endblocktrans %}
-            <span class="badge text-bg-secondary float-end">{{ top_margin.margin|floatformat }}</span>
+          <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+            <span class="text-break">
+              {% blocktrans trimmed with team=top_margin.debate_team.team.short_name opp=top_margin.debate_team.opponent.team.short_name round=top_margin.debate_team.debate.round.abbreviation %}
+                {{ team }} vs {{ opp }} in {{ round }}
+              {% endblocktrans %}
+            </span>
+            <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font tc-mono flex-shrink-0">{{ top_margin.margin|floatformat }}</span>
           </li>
         {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
+          <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endif %}
 
   {% if bottom_margins %}
-    <div class="card">
-      <!-- List group -->
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="target"></i>
+          {% trans "Closest Margins" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "MIN" %}</span>
+      </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">
-          <h5 class="card-title mb-0">{% trans "Closest Margins" %}</h5>
-        </li>
         {% for bottom_margin in bottom_margins %}
-          <li class="list-group-item">
-            {% blocktrans trimmed with team=bottom_margin.debate_team.team.short_name opp=bottom_margin.debate_team.opponent.team.short_name round=bottom_margin.debate_team.debate.round.abbreviation %}
-            {{ team }} vs {{ opp }} in {{ round }}
-            {% endblocktrans %}
-            <span class="badge text-bg-secondary float-end">{{ bottom_margin.margin|floatformat }}</span>
+          <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+            <span class="text-break">
+              {% blocktrans trimmed with team=bottom_margin.debate_team.team.short_name opp=bottom_margin.debate_team.opponent.team.short_name round=bottom_margin.debate_team.debate.round.abbreviation %}
+                {{ team }} vs {{ opp }} in {{ round }}
+              {% endblocktrans %}
+            </span>
+            <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font tc-mono flex-shrink-0">{{ bottom_margin.margin|floatformat }}</span>
           </li>
         {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
+          <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endif %}
 
   {% if top_team_scores %}
-    <div class="card">
-      <!-- List group -->
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="users"></i>
+          {% trans "Top Team Scores" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{% trans "TOP" %}</span>
+      </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">
-          <h5 class="card-title mb-0">{% trans "Top Team Scores" %}</h5>
-        </li>
         {% for top_score in top_team_scores %}
-          <li class="list-group-item">
-            {% blocktrans trimmed with team=top_score.debate_team.team.short_name round=top_score.debate_team.debate.round.abbreviation %}
-            {{ team }} in {{ round }}
-            {% endblocktrans %}
-            <span class="badge text-bg-secondary float-end">{{ top_score.score }}</span>
+          <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+            <span class="text-break">
+              {% blocktrans trimmed with team=top_score.debate_team.team.short_name round=top_score.debate_team.debate.round.abbreviation %}
+                {{ team }} in {{ round }}
+              {% endblocktrans %}
+            </span>
+            <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font tc-mono flex-shrink-0">{{ top_score.score }}</span>
           </li>
         {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
+          <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endif %}
 
   {% if bottom_team_scores %}
-    <div class="card">
-      <!-- List group -->
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="users"></i>
+          {% trans "Bottom Team Scores" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "LOW" %}</span>
+      </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">
-          <h5 class="card-title mb-0">{% trans "Bottom Team Scores" %}</h5>
-        </li>
         {% for bottom_score in bottom_team_scores %}
-          <li class="list-group-item">
-            {% blocktrans trimmed with team=bottom_score.debate_team.team.short_name round=bottom_score.debate_team.debate.round.abbreviation %}
-            {{ team }} in {{ round }}
-            {% endblocktrans %}
-            <span class="badge text-bg-secondary float-end">{{ bottom_score.score }}</span>
+          <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+            <span class="text-break">
+              {% blocktrans trimmed with team=bottom_score.debate_team.team.short_name round=bottom_score.debate_team.debate.round.abbreviation %}
+                {{ team }} in {{ round }}
+              {% endblocktrans %}
+            </span>
+            <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font tc-mono flex-shrink-0">{{ bottom_score.score }}</span>
           </li>
         {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
+          <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endif %}
 
   {% if top_motions or bottom_motions %}
-    <div class="card">
-      <!-- List group -->
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="file-text"></i>
+          {% trans "Most/Least Popular Motions" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">{% trans "MOT" %}</span>
+      </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">
-          <h5 class="card-title mb-0">{% trans "Most/Least Popular Motions" %}</h5>
-        </li>
         {% for top_motion in top_motions %}
-          <li class="list-group-item">
-            {{ top_motion.reference }} in
-            {% for round in top_motion.rounds.all %}
-              {{ round.abbreviation }}
-              {% if not forloop.last %}, {% endif %}
-            {% endfor %}
-            <span class="badge text-bg-secondary float-end">{{ top_motion.ballotsubmission__count }}</span>
+          <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+            <span class="text-break">
+              {{ top_motion.reference }} in
+              {% for round in top_motion.rounds.all %}
+                {{ round.abbreviation }}{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            </span>
+            <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font tc-mono flex-shrink-0">{{ top_motion.ballotsubmission__count }}</span>
           </li>
         {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
+          <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
         {% endfor %}
-        <li class="list-group-item disabled">
-        ...
+        <li class="list-group-item bg-body-tertiary text-center text-muted py-1 tc-mono">
+          ···
         </li>
         {% for bottom_motion in bottom_motions %}
-          <li class="list-group-item">
-            {{ bottom_motion.reference }} in
-            {% for round in bottom_motion.rounds.all %}
-              {{ round.abbreviation }}
-              {% if not forloop.last %}, {% endif %}
-            {% endfor %}
-            <span class="badge text-bg-secondary float-end">{{ bottom_motion.ballotsubmission__count }}</span>
+          <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+            <span class="text-break">
+              {{ bottom_motion.reference }} in
+              {% for round in bottom_motion.rounds.all %}
+                {{ round.abbreviation }}{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            </span>
+            <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font tc-mono flex-shrink-0">{{ bottom_motion.ballotsubmission__count }}</span>
           </li>
         {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
+          <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endif %}
 
-  <div class="card">
-    <!-- List group -->
+  <section class="tc-hud-card card h-100">
+    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+      <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+        <i data-icon="chart-no-axes-column-increasing"></i>
+        {% trans "Average Speaks" %}
+      </h5>
+      <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">{% trans "AVG" %}</span>
+    </div>
     <ul class="list-group list-group-flush">
-      <li class="list-group-item">
-        <h5 class="card-title mb-0">{% trans "Average Speaks" %}</h5>
-      </li>
-      {% if round_speaks %}
-        {% for round_speak in round_speaks %}
-          <li class="list-group-item">
-            {{ round_speak.round }}
-            <span class="badge text-bg-secondary float-end">{{ round_speak.score|floatformat }}</span>
-          </li>
-        {% empty %}
-          <li class="list-group-item">{% trans "No data yet" %}</li>
-        {% endfor %}
-      {% endif %}
+      {% for round_speak in round_speaks %}
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-2">
+          <span class="text-break">{{ round_speak.round }}</span>
+          <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font tc-mono flex-shrink-0">{{ round_speak.score|floatformat }}</span>
+        </li>
+      {% empty %}
+        <li class="list-group-item text-muted">{% trans "No data yet" %}</li>
+      {% endfor %}
     </ul>
-  </div>
+  </section>
 
 </div>
 {% endblock %}

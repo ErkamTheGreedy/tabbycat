@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// Tabbycat Custom Layout Variables
+// Tabbycat Custom Layout Variables — Yeşilay Neo-Hilal Design System
 // Note that these need to come after custom.scss and bootstrap files as they
 // make use of some mixins and variables defined there
 //------------------------------------------------------------------------------
@@ -9,83 +9,80 @@
 //------------------------------------------------------------------------------
 
 // Layout Colors
-$table-bg-hover:          #e3e3e3;
-$sidebar-bg:              #333c47;  // Matches that of Jet
-$sidebar-muted-text:      $gray-400;
-$droppable-bg:            $gray-200;
-$navbar-light-border:     $gray-200; // Footer and Top Navbar border
+$table-bg-hover:      rgba($yesilay-green, 0.06);
+$sidebar-bg:          $yesilay-deep; // Deep Yeşilay forest command rail
+$sidebar-muted-text:  #a9c7b7;
+$droppable-bg:        #e3eee7;
+$navbar-light-border: $yesilay-sage-border; // Footer and Top Navbar border
 
 // Gender Highlights
-$male:                    #36b6c0;
-$female:                  #ed6b19;
-$other:                   #dbd302;
-$unknown:                 #868e96;
+$male:    $yesilay-teal;
+$female:  $yesilay-amber;
+$other:   #b8b000;
+$unknown: $gray-600;
 
-// Break Category Highlights
-$break-cat-0:             #8347ad;
-$break-cat-1:             #40b5d7;
-$break-cat-2:             #2e39c9;
-$break-cat-3:             #ed6b19;
-$break-cat-4:             #00c79b;
-$break-cat-5:             #ff2983;
-$break-cat-6:             #777;
+// Break Category Highlights (harmonized with Yeşilay ecosystem; zero purple)
+$break-cat-0: $yesilay-forest;
+$break-cat-1: $yesilay-teal;
+$break-cat-2: $yesilay-ocean;
+$break-cat-3: $yesilay-amber;
+$break-cat-4: $yesilay-green;
+$break-cat-5: $yesilay-rose;
+$break-cat-6: $gray-600;
 
-// Region Category Highlights
-$region-cat-0:            #c70062;
-$region-cat-1:            #00c79b;
-$region-cat-2:            #b1e001;
-$region-cat-3:            #476c5e;
-$region-cat-4:            #ff2983;
-$region-cat-5:            #6a268c;
-$region-cat-6:            #00c0cf;
-$region-cat-7:            #0051cf;
-$region-cat-8:            #777;
+// Region Category Highlights (zero purple)
+$region-cat-0: $yesilay-rose;
+$region-cat-1: $yesilay-green;
+$region-cat-2: #6eb300;
+$region-cat-3: $yesilay-forest;
+$region-cat-4: $yesilay-amber;
+$region-cat-5: $yesilay-teal-dark;
+$region-cat-6: #00b8c4;
+$region-cat-7: $yesilay-ocean;
+$region-cat-8: $gray-600;
 
 // Conflicts Colors
-$conflict-clash:          #e34e42;
-$conflict-institution:    #ef9b08;
-$conflict-history-base:   #3498db;
-$incomplete-panel:        rgba(155, 155, 155, 1); // Needs transparency
+$conflict-clash:        $yesilay-rose;
+$conflict-institution:  $yesilay-amber;
+$conflict-history-base: $yesilay-ocean;
+$incomplete-panel:      rgba(116, 138, 126, 1); // Needs transparency
 
 // Adj Rankings
-$alpha-ranking-0:           hsla(175, 90%, 40%, 1); // A+
-$alpha-ranking-1:           hsla(140, 90%, 42%, 1); // A
-$alpha-ranking-2:           hsla(90, 90%, 38%, 1); // A-
-$alpha-ranking-3:           hsla(55, 90%, 45%, 1); // B+
-$alpha-ranking-4:           hsla(30, 95%, 60%, 1); // B
-$alpha-ranking-5:           hsla(0, 95%, 48%, 1); // B-
-$alpha-ranking-6:           hsla(0, 100%, 34%, 1); // C+
-$alpha-ranking-7:           hsla(0, 0%, 60%, 1);
-$alpha-ranking-8:           hsla(0, 0%, 50%, 1);
+$alpha-ranking-0: hsla(168, 92%, 36%, 1); // A+
+$alpha-ranking-1: hsla(142, 95%, 34%, 1); // A
+$alpha-ranking-2: hsla(96, 78%, 36%, 1); // A-
+$alpha-ranking-3: hsla(48, 92%, 44%, 1); // B+
+$alpha-ranking-4: hsla(34, 96%, 46%, 1); // B
+$alpha-ranking-5: hsla(12, 88%, 50%, 1); // B-
+$alpha-ranking-6: hsla(343, 94%, 44%, 1); // C+
+$alpha-ranking-7: hsla(150, 10%, 54%, 1);
+$alpha-ranking-8: hsla(150, 10%, 44%, 1);
 
 // Type
 $small-font-size: 80%;
 
-// Team Positions
-$aff:                     $info;
-$neg:                     $danger;
+// Team Positions (Two-team parliamentary)
+$aff: $info; // Cyber-Teal
+$neg: $danger; // Action Crimson-Rose
 
-// BP colors designed according to a perceptual color wheel primaries as sides
-// i.e. red/green and yellow/blue opposites
-// Which then makes halves or benches a 45 degree rotation around that wheel
-// Along with tweaking to account for contrasts
-$og:                      hsla(82, 90%, 32%, 1); // Green
-$oo:                      hsla(28, 95%, 39%, 1); // Orange
-$cg:                      hsla(190, 95%, 33%, 1); // Teal-Blue
-$co:                      hsla(286, 50%, 35%, 1); // Pink
+// BP colors harmonized with Yeşilay Emerald, Amber, Ocean Blue & Rose (zero purple)
+$og:    #008c3b; // Opening Gov — Yeşilay Emerald
+$oo:    #d47904; // Opening Opp — Trophy Amber
+$cg:    $yesilay-ocean; // Closing Gov — Ocean Blue
+$co:    #c81e53; // Closing Opp — Crimson-Rose
 // Complementary pair
-$gov:                     hsla(136, 100%, 44%, 1); // Green (gren + blue)
-$opp:                     hsla(2, 80%, 54%, 0.8); // Rust Red (pink + orange)
+$gov:   $yesilay-green; // Government — Brand Emerald
+$opp:   #df3b44; // Opposition — Coral-Rose
 // Complementary pair
-$front:                   hsla(43, 100%, 50%, 1); // Orange (green + orange)
-$back:                    hsla(217, 95%, 60%, 1); // Navy-Blue (blue + pink)
+$front: $yesilay-amber; // Opening half — Trophy Amber
+$back:  $yesilay-ocean; // Closing half — Ocean Blue
 
 //------------------------------------------------------------------------------
 // Layout Details
 //------------------------------------------------------------------------------
 
 $tooltip-max-width: 330px;
-$footer-height: 175px;
+$footer-height:     112px;
 
 //------------------------------------------------------------------------------
 // Mixins
@@ -113,5 +110,5 @@ $footer-height: 175px;
 
 $z_1: 2030; // Mostly modals
 $z_2: 1050; // Hover elements like tooltips or the adj info sliderover display
-// Note that boostrap nav items are 1030; so these should be below:
+// Note that Bootstrap nav items are 1030; so these should be below:
 $z_3: 730; // Fixed floating elements like unallocated spots or fixed headers

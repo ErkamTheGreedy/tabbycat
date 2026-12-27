@@ -14,8 +14,8 @@
 
   &:not(.draggable-panel):hover,
   &:not(.draggable-panel).vue-draggable-dragging {
-    background: $purple !important; // Override availability mark
-    border-color: darken($purple, 7.5%) !important; // Override trainee mark
+    background: $primary !important; // Override availability mark
+    border-color: darken($primary, 7.5%) !important; // Override trainee mark
     cursor: move;
 
     .vc-title,
@@ -101,10 +101,10 @@
 
   &:not(.panel-drag-active).panel-handle-hovered,
   &.vue-draggable-dragging {
-    border-color: $purple;
+    border-color: $primary;
 
     .panel-handle {
-      background-color: $purple;
+      background-color: $primary;
       color: $white;
     }
   }

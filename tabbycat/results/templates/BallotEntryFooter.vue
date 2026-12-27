@@ -52,77 +52,73 @@ const invalidate = () => {
 </script>
 
 <template>
-  <div class="card mt-3">
+  <div class="card tc-hud-card mt-3">
     <div class="list-group list-group-flush">
       <div
         v-if="isAdmin"
-        class="list-group-item"
+        class="list-group-item py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
       >
-        <h4 class="card-title mt-0 mb-2 d-inline-block">
+        <h5 class="card-title tc-hud-section-title my-0">
           Ballot Status
-        </h4>
-        <h4 class="text-secondary float-end">
-          <small>only the confirmed ballot set will affect this debate's result</small>
-        </h4>
+        </h5>
+        <span class="small text-muted">
+          only the confirmed ballot set will affect this debate's result
+        </span>
       </div>
       <div
         v-if="isAdmin"
-        class="list-group-item"
+        class="list-group-item py-3 px-3"
       >
-        <div class="row">
-          <div class="col-lg-2 pt-1">
-            <div class="form-check form-check-inline">
-              <input
-                id="shadowConfirmed"
-                v-model="confirmed"
-                type="checkbox"
-                tabindex="117"
-                class="form-check-input"
-                @change="setConfirmed(confirmed)"
-              >
-              <label
-                class="form-check-label pt-0"
-                for="shadowConfirmed"
-              >Confirmed</label>
-            </div>
+        <div class="d-flex flex-wrap gap-4">
+          <div class="form-check mb-0">
+            <input
+              id="shadowConfirmed"
+              v-model="confirmed"
+              type="checkbox"
+              tabindex="117"
+              class="form-check-input"
+              @change="setConfirmed(confirmed)"
+            >
+            <label
+              class="form-check-label"
+              for="shadowConfirmed"
+            >Confirmed</label>
           </div>
-          <div class="col-lg-2 pt-1">
-            <div class="form-check form-check-inline">
-              <input
-                id="shadowDiscarded"
-                v-model="discarded"
-                type="checkbox"
-                tabindex="118"
-                class="form-check-input"
-                @change="setDiscarded(discarded)"
-              >
-              <label
-                class="form-check-label pt-0"
-                for="shadowDiscarded"
-              >Discarded</label>
-            </div>
+          <div class="form-check mb-0">
+            <input
+              id="shadowDiscarded"
+              v-model="discarded"
+              type="checkbox"
+              tabindex="118"
+              class="form-check-input"
+              @change="setDiscarded(discarded)"
+            >
+            <label
+              class="form-check-label"
+              for="shadowDiscarded"
+            >Discarded</label>
           </div>
         </div>
       </div>
       <div
         v-if="isAdmin"
-        class="list-group-item"
+        class="list-group-item py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2"
       >
-        <h4 class="card-title mt-0 mb-2 d-inline-block">
+        <h5 class="card-title tc-hud-section-title my-0">
           Debate Status
-        </h4>
-        <h4 class="text-secondary float-end">
-          <small>all debates must be confirmed to complete the round</small>
-        </h4>
+        </h5>
+        <span class="small text-muted">
+          all debates must be confirmed to complete the round
+        </span>
       </div>
       <div
         v-if="isAdmin"
-        class="list-group-item"
+        class="list-group-item py-3 px-3"
       >
         <select
           v-model="status"
           tabindex="119"
-          class="form-control"
+          class="form-select"
           @change="setStatus(status)"
         >
           <option value="N">
@@ -136,15 +132,14 @@ const invalidate = () => {
           </option>
         </select>
       </div>
-      <div class="list-group-item">
+      <div class="list-group-item p-3">
         <div
           v-if="!isNew && blindEntry && !blindReveal"
-          class="row"
           @click="check"
         >
           <button
             tabindex="299"
-            class="btn btn-primary btn-block"
+            class="btn btn-primary w-100"
             type="button"
           >
             Check Against Draft Ballot
@@ -152,13 +147,13 @@ const invalidate = () => {
         </div>
         <div
           v-if="isNew || !blindEntry || blindReveal"
-          class="row"
+          class="row g-2"
         >
           <div class="col">
             <button
               tabindex="300"
               :disabled="canSubmit !== '' || !blindFormIsValid || submitting"
-              class="btn btn-block btn-success"
+              class="btn w-100 btn-success"
               @click="submit"
             >
               <span v-if="isAdmin && !submitting">Save ballot</span>
@@ -173,7 +168,7 @@ const invalidate = () => {
           >
             <button
               tabindex="301"
-              class="btn btn-danger btn-block"
+              class="btn btn-danger w-100"
               @click="invalidate"
             >
               Reject draft ballot

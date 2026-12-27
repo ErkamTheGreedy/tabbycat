@@ -14,9 +14,9 @@
   border: 5px solid var(--bs-body-bg);
 
   &:hover { // Need to override conflict hovers
-    background: $purple !important;
+    background: $primary !important;
     color: $white;
-    border-color: darken($purple, 7.5%) !important;
+    border-color: darken($primary, 7.5%) !important;
   }
 
   &.conflictable {
@@ -44,9 +44,9 @@
   border: 5px solid var(--bs-body-bg); // Placeholder; so doesn't resize with highlights
 
   &:hover { // Need to override conflict hovers
-    background: $purple !important;
+    background: $primary !important;
     color: $white;
-    border-color: darken($purple, 7.5%) !important;
+    border-color: darken($primary, 7.5%) !important;
   }
 
   &.conflictable {
@@ -280,17 +280,17 @@
 }
 
 .allocation-selected {
-  outline: 3px solid $purple;
+  outline: 3px solid $primary;
   outline-offset: 1px;
 }
 
 .vue-draggable.allocation-selected {
-  border-color: $purple !important;
+  border-color: $primary !important;
 }
 
 .vue-droppable.allocation-selected {
   outline-offset: -3px;
-  background-color: mix($purple, $white, 12%);
+  background-color: mix($primary, $white, 12%);
 }
 
 .vue-draggable:focus-visible,

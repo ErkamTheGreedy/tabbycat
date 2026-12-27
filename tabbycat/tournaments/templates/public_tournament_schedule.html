@@ -2,22 +2,31 @@
 {% load debate_tags i18n %}
 
 {% block content %}
-{% blocktrans trimmed asvar p1 %}
-Schedule is in time zone: {{ schedule_timezone_label }}
-{% endblocktrans %}
-{% tournamenturl 'tournament-public-schedule-ical' as calendar_url %}
-{% blocktrans trimmed asvar p2 %}
-Download the iCalendar file to add these events to your calendar app.
-{% endblocktrans %}
-{% include "components/explainer-card.html" with type="info" %}
+  {% tournamenturl 'tournament-public-schedule-ical' as calendar_url %}
+  <div class="tc-hud-card tc-toolbar-dock card mb-3">
+    <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+      <div class="d-flex align-items-start gap-2">
+        <i data-icon="clock" class="text-primary flex-shrink-0 mt-1"></i>
+        <div>
+          <div class="fw-semibold tc-mono small">
+            {% blocktrans trimmed %}
+              Schedule is in time zone: {{ schedule_timezone_label }}
+            {% endblocktrans %}
+          </div>
+          <div class="text-muted small">
+            {% blocktrans trimmed %}
+              Download the iCalendar file to add these events to your calendar app.
+            {% endblocktrans %}
+          </div>
+        </div>
+      </div>
 
-<p>
-  <a class="btn btn-outline-primary" href="{{ calendar_url }}">
-    <i data-icon="calendar"></i>
-    {% trans "Add schedule to calendar" %}
-  </a>
-</p>
+      <a class="btn btn-outline-primary btn-sm text-nowrap" href="{{ calendar_url }}">
+        <i data-icon="calendar"></i>
+        {% trans "Add schedule to calendar" %}
+      </a>
+    </div>
+  </div>
 
-
-{{ block.super }}
+  {{ block.super }}
 {% endblock %}

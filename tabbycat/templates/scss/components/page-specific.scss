@@ -25,6 +25,7 @@
 .srank {
   width: 75px;
   flex: none;
+  font-variant-numeric: tabular-nums;
 }
 
 //------------------------------------------------------------------------------
@@ -36,9 +37,11 @@
   height: 30px; // Increase height from standard
   margin-top: 4px;
   margin-bottom: 0;
+  border-radius: 4px;
 
   .progress-bar {
     line-height: 30px;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -94,7 +97,7 @@
 }
 
 .not-viable-checkins-team {
-  background: repeating-linear-gradient(45deg, $primary, $primary 10px, $secondary 10px, $secondary 20px);
+  background: repeating-linear-gradient(45deg, $info, $info 10px, $secondary 10px, $secondary 20px);
 }
 
 .viable-checkins-team {

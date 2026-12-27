@@ -1,31 +1,39 @@
-// AESTHETICS
-$fill-in-line-height: 3px;
+// AESTHETICS — Yeşilay Printable Ballot Sheet Accents (crisp on B&W printers)
+$fill-in-line-height: 2px;
 $fill-in-line-spacing: 45px;
 
-$border-color: #f4f4f4;
-$fill-in-color: #ccc;
+$print-forest: #124734;
+$print-emerald: #00ae42;
+$border-color: #b7cfc1;
+$fill-in-color: #7d9689;
 
 .db-fill-in {
   border-bottom: $fill-in-line-height solid $fill-in-color;
 }
 
 .db-circle {
-  background: #eee;
-  border-radius: 10px;
+  background: #edf7ef;
+  border: 1px solid $border-color;
+  border-radius: 4px;
   padding: 3px 6px;
 }
 
 .db-bordered {
   border: 1px solid $border-color;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 .db-bottom-border {
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1.5px solid $print-forest;
+}
+
+.db-yesilay-accent {
+  border-top: 3px solid $print-emerald;
+  padding-top: 6px;
 }
 
 .db-page {
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 36px rgba(18, 71, 52, 0.22);
   background: #fff;
   transition: height 0.5s, width 0.5s;
 }
@@ -36,8 +44,8 @@ $fill-in-color: #ccc;
     0deg,
     rgba(0, 0, 0, 0),
     rgba(0, 0, 0, 0) $fill-in-line-spacing,
-    #ccc $fill-in-line-spacing,
-    #ccc $fill-in-line-spacing + $fill-in-line-height
+    $fill-in-color $fill-in-line-spacing,
+    $fill-in-color $fill-in-line-spacing + $fill-in-line-height
   );
 
   &.db-padding-horizontal {

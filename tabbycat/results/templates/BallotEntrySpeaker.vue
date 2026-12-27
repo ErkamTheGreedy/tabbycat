@@ -124,17 +124,17 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="list-group-item">
+  <div class="list-group-item py-2 px-3">
     <div
       v-if="blindEntry"
-      class="row"
+      class="row g-2 align-items-start"
     >
       <div
-        class="col-2 d-flex align-items-center mb-0 ps-2 pe-0 h6 text-muted"
+        class="col-2 d-flex align-items-center mb-0 h6 text-muted tc-mono"
         v-html="blindReveal ? 'Re-Entry of ' + speaker.position : speaker.position"
       />
 
-      <div class="col mb-0 pe-md-1 pe-md-2 pe-1 ps-1 form-group">
+      <div class="col mb-0">
         <select
           v-model="speakerNameShadow"
           :disabled="blindReveal"
@@ -169,29 +169,29 @@ onMounted(async () => {
         </span>
         <div
           v-if="showDuplicates || speakerDuplicate || hasIron"
-          class="small pt-0 m-0"
+          class="form-check small pt-0 m-0"
         >
           <input
             :id="'dupeCheck' + speaker.position"
             v-model.number="speakerDuplicateShadow"
             tabindex="-1"
             type="checkbox"
+            class="form-check-input"
             :disabled="blindReveal"
           >
-          <span class="mt-2" />
           <label
             :for="'dupeCheck' + speaker.position"
-            :class="['ms-2 hoverable', blindDuplicateMatches ? '' : 'text-danger']"
+            :class="['form-check-label hoverable', blindDuplicateMatches ? '' : 'text-danger']"
           >
             Mark as a duplicate speech
           </label>
         </div>
       </div>
 
-      <div class="col-3 form-group pe-1 ps-1">
+      <div class="col-3">
         <input
           v-model.number="speakerScoreShadow"
-          :class="['form-control mb-2', !blindScoreMatches && blindReveal ? 'is-invalid bg-dark text-white' : '',
+          :class="['form-control tc-mono text-end mb-2', !blindScoreMatches && blindReveal ? 'is-invalid bg-dark text-white' : '',
                    blindScoreMatches && blindReveal ? 'is-valid' : '']"
           :readonly="blindReveal"
           v-bind="scoreAttributes"
@@ -206,17 +206,17 @@ onMounted(async () => {
 
     <div
       v-if="blindReveal || !blindEntry || isNew"
-      class="row"
+      class="row g-2 align-items-start"
     >
       <div
-        :class="['col-2 d-flex align-items-center mb-0 ps-2 pe-0 h6',
+        :class="['col-2 d-flex align-items-center mb-0 h6 tc-mono',
                  blindEntry ? 'text-primary' : 'text-muted']"
       >
         <span v-if="blindEntry">Draft</span>
         <span v-if="!blindEntry">{{ speaker.position }}</span>
       </div>
 
-      <div class="col mb-0 pe-md-1 pe-md-2 pe-1 ps-1 form-group">
+      <div class="col mb-0">
         <select
           v-model="speakerName"
           :class="['form-select', speakerError ? 'border-danger text-danger' : '',
@@ -240,30 +240,30 @@ onMounted(async () => {
         >{{ speakerError }}</label>
         <div
           v-if="showDuplicates || speakerDuplicate || hasIron"
-          class="small pt-0 m-0"
+          class="form-check small pt-1 m-0"
         >
           <input
             :id="'check' + speaker.position"
             v-model.number="speakerDuplicate"
             tabindex="-1"
             type="checkbox"
+            class="form-check-input"
             :disabled="!isNew && !isAdmin"
             @change="setShadowDuplicate(speakerScore)"
           >
-          <span class="mt-2" />
           <label
             :for="'check' + speaker.position"
-            :class="['ms-2 hoverable', blindDuplicateMatches ? '' : 'text-danger']"
+            :class="['form-check-label hoverable', blindDuplicateMatches ? '' : 'text-danger']"
           >
             Mark as a duplicate speech
           </label>
         </div>
       </div>
 
-      <div class="col-3 form-group pe-1 ps-1">
+      <div class="col-3">
         <input
           v-model.number="speakerScore"
-          :class="['form-control', scoreError ? 'border-danger text-danger' : '',
+          :class="['form-control tc-mono text-end', scoreError ? 'border-danger text-danger' : '',
                    blindScoreMatches && blindEntry ? 'is-valid' : '',
                    !blindScoreMatches && blindEntry ? 'is-invalid' : '']"
           :readonly="!isNew && !isAdmin"

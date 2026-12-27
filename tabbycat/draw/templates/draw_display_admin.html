@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load debate_tags i18n %}
 
-{% block head-title %}📺 {% trans "Display Draw" %}{% endblock %}
+{% block head-title %}{% trans "Display Draw" %}{% endblock %}
 {% block page-title %}{% trans "Display Draw" %}{% endblock %}
 
 {% block page-alerts %}
@@ -13,37 +13,47 @@
 {% endblock %}
 
 {% block page-subnav-sections %}
-  <a class="btn btn-outline-primary " href="{% roundurl 'draw' %}">
-    <i data-icon="chevron-left"></i> {% trans "View Draw" %}
-  </a>
+  <div class="tc-toolbar-dock d-flex flex-wrap align-items-center gap-2">
+    <a class="btn btn-sm btn-outline-primary" href="{% roundurl 'draw' %}">
+      <i data-icon="chevron-left"></i> {% trans "View Draw" %}
+    </a>
 
-  <a href="" class="btn {% if round.starts_at %}btn-outline-primary{% else %}btn-primary{% endif %}"
-     data-bs-toggle="modal" data-bs-target="#editStartTime">
-    {% if round.starts_at %}
-      {% blocktrans trimmed with start_time=round.starts_at %}
-        Debates start at {{ start_time }}
-      {% endblocktrans %}
-    {% else %}
-      {% trans "Add Start Time" %}
-    {% endif %}
-  </a>
+    <a href="" class="btn btn-sm {% if round.starts_at %}btn-outline-primary{% else %}btn-primary{% endif %}"
+       data-bs-toggle="modal" data-bs-target="#editStartTime">
+      <i data-icon="clock"></i>
+      {% if round.starts_at %}
+        {% blocktrans trimmed with start_time=round.starts_at %}
+          Debates start at {{ start_time }}
+        {% endblocktrans %}
+      {% else %}
+        {% trans "Add Start Time" %}
+      {% endif %}
+    </a>
+  </div>
 {% endblock %}
 
 {% block page-subnav-actions %}
-  <a href="{% roundurl 'results-round-list' %}" class="btn btn-outline-success">
-    {% trans "Enter Results" %}<i data-icon="chevron-right"></i>
+  <a href="{% roundurl 'results-round-list' %}" class="btn btn-sm btn-outline-success">
+    {% trans "Enter Results" %} <i data-icon="chevron-right"></i>
   </a>
 {% endblock %}
 
 {% block content %}
 
-<div class="row mb-4">
+<div class="row g-3 mb-4">
 
-  <div class="col-md col-12 mb-md-0 mb-3">
-    <div class="card">
-
-      <div class="card-body">
-        <h5 class="card-title mb-0">{% trans "Motion Details" %}</h5>
+  <div class="col-lg-4 col-md-6 col-12">
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="file-text"></i>
+          {% trans "Motion Details" %}
+        </h5>
+        {% if round.motion_set.exists %}
+          <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{{ round.motion_set.count }}</span>
+        {% else %}
+          <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "EMPTY" %}</span>
+        {% endif %}
       </div>
       <div class="list-group list-group-flush">
         {% roundurl 'motions-edit' round as url %}
@@ -59,7 +69,7 @@
           {% plural %}
             Edit motions
           {% endblocktrans %}
-          {% include "components/item-action.html" with text=edit_text type="primary" %}
+          {% include "components/item-action.html" with text=edit_text type="primary" icon="square-pen" %}
         {% else %}
           {% if pref.enable_motions %}
             {% trans "Your configuration/format requires motions to be specified as part of ballot entry. Make sure they are added before results come in!" as text %}
@@ -72,18 +82,33 @@
           {% plural %}
             Enter motions
           {% endblocktranslate %}
-          {% include "components/item-action.html" with text=enter_text type="success" to_complete=True  %}
+          {% include "components/item-action.html" with text=enter_text type="success" to_complete=True icon="circle-plus" %}
         {% endif %}
       </div>
-
-    </div>
+    </section>
   </div>
 
-  <div class="col-md col-12 mb-md-0 mb-3">
-    <div class="card">
-
-      <div class="card-body">
-        <h5 class="card-title mb-0">{% trans "Release Draw" %}</h5>
+  <div class="col-lg-4 col-md-6 col-12">
+    <section class="tc-hud-card card h-100">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="eye"></i>
+          {% trans "Release Draw" %}
+        </h5>
+        {% if round.draw_status == round.Status.RELEASED %}
+          <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font d-inline-flex align-items-center gap-1">
+            <span class="tc-live-dot" aria-hidden="true"></span>
+            {% trans "LIVE" %}
+          </span>
+        {% elif round.draw_status == round.Status.TEAMS_RELEASED %}
+          <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">{% trans "TEAMS" %}</span>
+        {% elif round.draw_status == round.Status.DRAFT %}
+          <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "DRAFT" %}</span>
+        {% elif round.draw_status == round.Status.NONE %}
+          <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "NONE" %}</span>
+        {% else %}
+          <span class="tc-pixel-badge tc-pixel-badge-forest tc-pixel-font">{% trans "READY" %}</span>
+        {% endif %}
       </div>
       <div class="list-group list-group-flush">
 
@@ -159,7 +184,7 @@
           {% endif %}
 
           <form id="releaseDrawForm" method="POST" action="{% roundurl 'draw-unrelease' %}">{% csrf_token %}
-            {% include "components/item-submit.html" with text=un_release_text %}
+            {% include "components/item-submit.html" with text=un_release_text icon="eye-off" %}
           </form>
 
         {% else %}
@@ -197,7 +222,7 @@
             {% include "components/item-info.html" with nopad=True type="secondary" %}
 
             <form id="releaseDrawForm" method="POST" action="{% roundurl 'draw-release' %}">{% csrf_token %}
-              {% include "components/item-submit.html" with text=release_text %}
+              {% include "components/item-submit.html" with text=release_text icon="eye" %}
             </form>
             <form id="teamsReleaseDrawForm" method="POST" action="{% roundurl 'draw-teams-release' %}">{% csrf_token %}
               {% include "components/item-submit.html" with type="secondary" text=teams_release_text icon="users" %}
@@ -208,12 +233,11 @@
         {% endif %}
 
       </div>
-
-    </div>
+    </section>
   </div>
 
-  <div class="col-md col-12">
-    <div class="card">
+  <div class="col-lg-4 col-12">
+    <section class="tc-hud-card card h-100">
 
       {% blocktranslate trimmed count counter=expected_nmotions asvar release_text %}
         Release motion to public
@@ -236,15 +260,27 @@
         Unrelease info-slides from public
       {% endblocktranslate %}
 
-      <div class="card-body">
-        <h5 class="card-title mb-0">
+      <div class="card-header d-flex align-items-center justify-content-between gap-2">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <i data-icon="book"></i>
           {% blocktranslate trimmed count counter=expected_nmotions %}
             Release Motion
           {% plural %}
             Release Motions
           {% endblocktranslate %}
         </h5>
+        {% if round.motions_status == round.MotionsStatus.NOT_RELEASED %}
+          <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{% trans "HIDDEN" %}</span>
+        {% elif round.motions_status == round.MotionsStatus.INFO_SLIDES_RELEASED %}
+          <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">{% trans "INFO" %}</span>
+        {% else %}
+          <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font d-inline-flex align-items-center gap-1">
+            <span class="tc-live-dot" aria-hidden="true"></span>
+            {% trans "LIVE" %}
+          </span>
+        {% endif %}
       </div>
+
       <div class="list-group list-group-flush">
 
         {% if not round.motion_set.exists %}
@@ -281,25 +317,25 @@
           {% endif %}
 
           {% if round.motion_set.exists %}
-              {% if pref.enable_motions or pref.motion_vetoes_enabled or pref.public_motions %}
-                  <form method="POST" action="{% roundurl 'motions-release' %}">{% csrf_token %}
-                    {% include "components/item-submit.html" with type="success" text=release_text to_complete=True %}
-                  </form>
-                  {% if has_info_slides %}
-                    <form method="POST" action="{% roundurl 'motions-release-infoslides' %}">{% csrf_token %}
-                      {% include "components/item-submit.html" with type="secondary" text=release_infoslides_text icon="file-text" %}
-                    </form>
-                  {% endif %}
-              {% else %}
-                  <form method="POST" action="{% roundurl 'motions-release' %}">{% csrf_token %}
-                    {% include "components/item-submit.html" with text=release_text %}
-                  </form>
-                  {% if has_info_slides %}
-                    <form method="POST" action="{% roundurl 'motions-release-infoslides' %}">{% csrf_token %}
-                      {% include "components/item-submit.html" with type="secondary" text=release_infoslides_text icon="file-text" %}
-                    </form>
-                  {% endif %}
+            {% if pref.enable_motions or pref.motion_vetoes_enabled or pref.public_motions %}
+              <form method="POST" action="{% roundurl 'motions-release' %}">{% csrf_token %}
+                {% include "components/item-submit.html" with type="success" text=release_text to_complete=True %}
+              </form>
+              {% if has_info_slides %}
+                <form method="POST" action="{% roundurl 'motions-release-infoslides' %}">{% csrf_token %}
+                  {% include "components/item-submit.html" with type="secondary" text=release_infoslides_text icon="file-text" %}
+                </form>
               {% endif %}
+            {% else %}
+              <form method="POST" action="{% roundurl 'motions-release' %}">{% csrf_token %}
+                {% include "components/item-submit.html" with text=release_text icon="eye" %}
+              </form>
+              {% if has_info_slides %}
+                <form method="POST" action="{% roundurl 'motions-release-infoslides' %}">{% csrf_token %}
+                  {% include "components/item-submit.html" with type="secondary" text=release_infoslides_text icon="file-text" %}
+                </form>
+              {% endif %}
+            {% endif %}
           {% endif %}
 
         {% elif round.motions_status == round.MotionsStatus.INFO_SLIDES_RELEASED %}
@@ -312,12 +348,12 @@
           {% include "components/item-info.html" with nopad=True type="info" %}
 
           {% if round.motion_set.exists %}
-              <form method="POST" action="{% roundurl 'motions-release' %}">{% csrf_token %}
-                {% include "components/item-submit.html" with type="success" text=release_text to_complete=True %}
-              </form>
-              <form method="POST" action="{% roundurl 'motions-unrelease' %}">{% csrf_token %}
-                {% include "components/item-submit.html" with type="secondary" text=unrelease_infoslides_text icon="file-text" %}
-              </form>
+            <form method="POST" action="{% roundurl 'motions-release' %}">{% csrf_token %}
+              {% include "components/item-submit.html" with type="success" text=release_text to_complete=True %}
+            </form>
+            <form method="POST" action="{% roundurl 'motions-unrelease' %}">{% csrf_token %}
+              {% include "components/item-submit.html" with type="secondary" text=unrelease_infoslides_text icon="file-text" %}
+            </form>
           {% endif %}
 
         {% else %}
@@ -346,106 +382,143 @@
           {% endif %}
 
           <form method="POST" action="{% roundurl 'motions-unrelease' %}">{% csrf_token %}
-            {% include "components/item-submit.html" with text=unrelease_text %}
+            {% include "components/item-submit.html" with text=unrelease_text icon="eye-off" %}
           </form>
 
         {% endif %}
       </div>
-
-    </div>
+    </section>
   </div>
 
 </div>
 
-<div class="row">
-  <div class="col-md-12">
-    <ul class="list-group">
+<div class="tc-cmd-grid">
 
+  <section class="tc-hud-card card h-100">
+    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+      <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+        <i data-icon="monitor"></i>
+        {% trans "Briefing Room Displays" %}
+      </h5>
+      <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">{% trans "LIVE" %}</span>
+    </div>
+    <ul class="list-group list-group-flush">
       {% trans "(for the briefing room)" as briefing_room_subtext %}
 
       {% if round.is_current and tournament.current_rounds|length == 1 %}
 
         {% tournamenturl 'draw-display-current-rounds-by-venue' as url %}
         {% trans "Display Draw ordered by Room" as text %}
-        {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="🏫" blank=True %}
+        {% include "components/item-action.html" with subtext=briefing_room_subtext icon="map-pin" blank=True %}
 
         {% tournamenturl 'draw-display-current-rounds-by-team' as url %}
         {% trans "Display Draw ordered by Team" as text %}
-        {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="👭" blank=True %}
+        {% include "components/item-action.html" with subtext=briefing_room_subtext icon="users" blank=True %}
 
       {% else %}
 
         {% tournamenturl 'draw-display-current-rounds-by-venue' as url %}
         {% trans "Display Draws for <strong>All Current Rounds</strong> ordered by Room" as text %}
-        {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="🏫" blank=True %}
+        {% include "components/item-action.html" with subtext=briefing_room_subtext icon="map-pin" blank=True %}
 
         {% tournamenturl 'draw-display-current-rounds-by-team' as url %}
         {% trans "Display Draws for <strong>All Current Rounds</strong> ordered by Team" as text %}
-        {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="👭" blank=True %}
+        {% include "components/item-action.html" with subtext=briefing_room_subtext icon="users" blank=True %}
 
         {% roundurl 'draw-display-specific-round-by-venue' as url %}
         {% blocktrans trimmed with round=round.name asvar text %}
           Display Draw for <strong>{{ round }}</strong> ordered by Room
         {% endblocktrans %}
-        {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="🏫" blank=True %}
+        {% include "components/item-action.html" with subtext=briefing_room_subtext icon="map-pin" blank=True %}
 
         {% roundurl 'draw-display-specific-round-by-team' as url %}
         {% blocktrans trimmed with round=round.name asvar text %}
           Display Draw for <strong>{{ round }}</strong> ordered by Team
         {% endblocktrans %}
-        {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="👭" blank=True %}
+        {% include "components/item-action.html" with subtext=briefing_room_subtext icon="users" blank=True %}
 
       {% endif %}
 
       {% roundurl 'motions-display' round as url %}
       {% trans "Display Motions" as text %}
-      {% include "components/item-action.html" with subtext=briefing_room_subtext emoji="📃" blank=True %}
-
+      {% include "components/item-action.html" with subtext=briefing_room_subtext icon="file-text" blank=True %}
     </ul>
-    <ul class="list-group mt-3">
+  </section>
+
+  <section class="tc-hud-card card h-100">
+    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+      <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+        <i data-icon="clipboard"></i>
+        {% trans "Printable Forms" %}
+      </h5>
+      <span class="tc-pixel-badge tc-pixel-badge-forest tc-pixel-font">{% trans "PDF" %}</span>
+    </div>
+    <ul class="list-group list-group-flush">
+      {% trans "(for printing)" as printing_subtext %}
 
       {% roundurl 'printing-scoresheets' round as url %}
-      {% include "components/item-action.html" with text="View Ballot Forms" subtext="(for printing)" emoji="💯" %}
+      {% trans "View Ballot Forms" as text %}
+      {% include "components/item-action.html" with text=text subtext=printing_subtext icon="clipboard" %}
 
       {% roundurl 'printing-feedback' round as url %}
-      {% include "components/item-action.html" with text="View Feedback Forms" subtext="(for printing)" emoji="🙅" %}
-
+      {% trans "View Feedback Forms" as text %}
+      {% include "components/item-action.html" with text=text subtext=printing_subtext icon="message-square" %}
     </ul>
-    <ul class="list-group mt-3">
+  </section>
+
+  <section class="tc-hud-card card h-100">
+    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+      <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+        <i data-icon="mail"></i>
+        {% trans "Email Broadcasts" %}
+      </h5>
+      <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{% trans "MAIL" %}</span>
+    </div>
+    <ul class="list-group list-group-flush">
       {% roundurl 'draw-adj-email' as url %}
-      {% include "components/item-action.html" with text="Email Draw" subtext="(to active adjudicators)" emoji="✉️" %}
+      {% trans "Email Draw" as text %}
+      {% trans "(to active adjudicators)" as subtext %}
+      {% include "components/item-action.html" with text=text subtext=subtext icon="mail" %}
+
       {% roundurl 'draw-team-email' as url %}
-      {% include "components/item-action.html" with text="Email Draw" subtext="(to active teams)" emoji="✉️" %}
+      {% trans "Email Draw" as text %}
+      {% trans "(to active teams)" as subtext %}
+      {% include "components/item-action.html" with text=text subtext=subtext icon="mail" %}
+
       {% if pref.enable_motions or pref.motion_vetoes_enabled %}
         {% trans "Email Motions" as text %}
       {% else %}
         {% trans "Email Motion" as text %}
       {% endif %}
       {% roundurl 'motions-email' as url %}
-      {% include "components/item-action.html" with emoji="📇" %}
+      {% include "components/item-action.html" with text=text icon="send" %}
     </ul>
-  </div>
+  </section>
+
 </div>
 
 
-<div class="modal fade" id="editStartTime" tabindex="-1" role="dialog" aria-labelledby="editStartTime">
+<div class="modal fade" id="editStartTime" tabindex="-1" role="dialog" aria-labelledby="editStartTimeLabel">
   <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content">
+    <div class="modal-content tc-hud-card">
 
       <form id="startTimeForm" method="POST" action="{% roundurl 'draw-start-time-set' %}">
         {% csrf_token %}
-        <div class="modal-body list-group list-group-flush">
-
-          {% include "components/form-title.html" with title="Change Start Time" text="" %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="editStartTimeLabel">{% trans "Change Start Time" %}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+        </div>
+        <div class="modal-body list-group list-group-flush p-0">
 
           <div class="list-group-item pb-3">
-            <div class="form-group">
-              <label>{% trans "Start at" %}</label>
-              <input type="datetime-local" class="form-control" name="start_time" value="{% prep_time %}"/>
+            <div class="form-group mb-0">
+              <label for="id_start_time">{% trans "Start at" %}</label>
+              <input id="id_start_time" type="datetime-local" class="form-control tc-mono" name="start_time" value="{% prep_time %}"/>
             </div>
           </div>
 
-          {% include "components/form-submit.html" with title="Save" %}
+          {% trans "Save" as save_title %}
+          {% include "components/form-submit.html" with title=save_title %}
 
         </div>
       </form>

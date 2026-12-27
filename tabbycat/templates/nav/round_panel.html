@@ -8,8 +8,8 @@
       {% if r.is_current %}circle-current
       {% elif r.completed %}circle-done
       {% else %}circle-later{% endif %}"></i>
-    <span class="d-none d-md-inline">{{ r.abbreviation }}</span>
-    <span class="d-md-none">{{ r.abbreviation|slice:":2" }}</span>
+    <span class="d-none d-md-inline tc-mono fw-semibold">{{ r.abbreviation }}</span>
+    <span class="d-md-none tc-mono fw-semibold">{{ r.abbreviation|slice:":2" }}</span>
     <i data-icon="chevron-down" class="sidebar-expand d-none d-md-inline"></i>
     <i data-icon="chevron-up" class="sidebar-expand d-none d-md-inline"></i>
   </a>
@@ -39,7 +39,7 @@
       <i data-icon="circle" class="circle-icon
         {% if r.completed %} circle-done
         {% elif r.draw_status == r.Status.NONE or r.draw_status == r.Status.DRAFT %} circle-later
-        {% elif r.draw_status == r.Status.CONFIRMED or r.draw_status == r.Status.CONFIRMED or r.draw_status == r.Status.TEAMS_RELEASED %} circle-todo
+        {% elif r.draw_status == r.Status.CONFIRMED or r.draw_status == r.Status.TEAMS_RELEASED %} circle-todo
         {% elif r.draw_status == r.Status.RELEASED %} circle-done
         {% else %} circle-todo{% endif %}"></i>{% trans "Display" %}
     </a>

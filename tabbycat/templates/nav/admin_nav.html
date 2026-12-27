@@ -7,12 +7,12 @@
        class="tournament-title d-flex justify-content-between align-items-center">
       <div class="mx-auto mx-md-0 text-center">
         {% blocktrans trimmed asvar logo_alt %}
-          Tabbycat Logo
+          Yeşilay × Tabbycat
         {% endblocktrans %}
         {% if on_local %}
-          {% include "nav/logo_local.html" with width=18 height=18 alt=logo_alt %}
+          {% include "nav/logo_local.html" with width=22 height=22 alt=logo_alt class="flex-shrink-0" %}
         {% else %}
-          {% include "nav/logo.html" with width=18 height=18 alt=logo_alt %}
+          {% include "nav/logo.html" with width=22 height=22 alt=logo_alt class="flex-shrink-0" %}
         {% endif %}
       </div>
       <div class="mb-0 d-none d-md-inline h6 me-auto pt-1 ps-2 pe-2">
@@ -325,6 +325,16 @@
         <span class="d-none d-md-inline">{% trans "Log Out" %}</span>
       </button>
     </form>
+  </div>
+
+  <div class="list-group-item d-inline-block py-3 px-2 px-md-3">
+    <div class="d-none d-md-flex flex-column gap-1 align-items-start">
+      {% include "nav/yesilay_logo.html" with height=20 on_dark=True alt="Yeşilay" %}
+      <span class="small tc-mono text-white-50">115 YEDAM</span>
+    </div>
+    <div class="d-flex d-md-none justify-content-center">
+      {% include "nav/yesilay_crescent.html" with size=18 alt="Yeşilay" %}
+    </div>
   </div>
 
 </div>

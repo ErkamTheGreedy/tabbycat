@@ -67,16 +67,22 @@ const copyTableTrigger = async (i) => {
 <template>
   <div class="row">
     <div class="col-12 mb-3 d-print-none">
-      <div class="d-flex align-items-center">
-        <search-input
-          id="table-search"
-          v-model="filterKey"
-          :label="gettext('Find in Table')"
-          :placeholder="gettext('Find in Table')"
-        />
+      <div class="d-flex align-items-center gap-2">
+        <div class="tc-search-wrapper flex-grow-1 position-relative">
+          <search-input
+            id="table-search"
+            v-model="filterKey"
+            :label="gettext('Find in Table')"
+            :placeholder="gettext('Find in Table')"
+          />
+          <kbd
+            v-if="!filterKey"
+            class="tc-search-kbd tc-pixel-font tc-mono d-none d-md-inline-flex align-items-center justify-content-center"
+            aria-hidden="true"
+          >/</kbd>
+        </div>
         <auto-save-counter
           v-if="hasAjaxSelectCells"
-          class="ms-2"
           :last-saved="lastSaved"
         />
       </div>
@@ -90,13 +96,13 @@ const copyTableTrigger = async (i) => {
     >
       <div
         :id="getTableId(i)"
-        class="card table-container ps-1 ps-sm-0"
+        class="card tc-hud-card table-container ps-1 ps-sm-0"
       >
         <div class="card-body ps-3 pe-0 pe-sm-3 pt-2 pb-0">
-          <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
             <h4
               v-if="table.title"
-              class="card-title my-0"
+              class="card-title tc-hud-section-title my-0"
             >
               {{ table.title }}
               <small
@@ -107,14 +113,14 @@ const copyTableTrigger = async (i) => {
               </small>
             </h4>
             <div
-              class="d-flex align-items-center ms-auto me-3 me-sm-0 d-print-none"
+              class="d-flex align-items-center gap-2 ms-auto me-3 me-sm-0 d-print-none"
             >
               <span
-                class="small text-success me-2"
+                class="small text-success tc-mono"
                 role="status"
               >{{ copiedTableIndex === i ? gettext('Copied!') : '' }}</span>
               <button
-                class="btn btn-light btn-sm border p-1"
+                class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center justify-content-center gap-1 tc-csv-btn"
                 type="button"
                 data-bs-toggle="tooltip"
                 data-bs-trigger="hover focus"
@@ -123,6 +129,7 @@ const copyTableTrigger = async (i) => {
                 @click="copyTableTrigger(i)"
               >
                 <svg-icon name="clipboard" />
+                <span class="tc-pixel-font tc-csv-label d-none d-sm-inline">CSV</span>
               </button>
             </div>
           </div>
@@ -145,3 +152,33 @@ const copyTableTrigger = async (i) => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.tc-search-kbd {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.65rem;
+  transform: translateY(-50%);
+  z-index: 4;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--bs-secondary-color, #4a6658);
+  background-color: var(--bs-tertiary-bg, #edf7ef);
+  border: 1px solid var(--bs-border-color, #d5e5dc);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.tc-csv-btn {
+  line-height: 1;
+  padding: 0.35rem 0.55rem;
+}
+
+.tc-csv-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+</style>

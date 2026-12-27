@@ -1,104 +1,103 @@
 {% load debate_tags i18n %}
 
-<div class="btn-group flex-wrap">
-  <a class="btn btn-outline-primary {% if standings_overview_nav %}active{% endif %}"
+<nav class="tc-toolbar-dock d-flex flex-wrap align-items-center gap-2 mb-2" aria-label="{% trans 'Standings navigation' %}">
+
+  <a class="btn btn-sm btn-outline-primary {% if standings_overview_nav %}active{% endif %}"
      href="{% roundurl 'standings-index' current_round %}">
+    <i data-icon="chart-no-axes-column-increasing"></i>
     {% trans "Overview" %}
   </a>
-</div>
 
-<div class="btn-group flex-wrap">
-  {% if tournament.break_categories_nongeneral.count > 0 %}
-    <div class="btn btn-outline-primary disabled">{% trans "Teams" %}</div>
-  {% endif %}
-  <a class="btn btn-outline-primary {% if standings_team_nav %}active{% endif %}"
-     href="{% roundurl 'standings-team' current_round %}">
-    {% if tournament.break_categories_nongeneral.count > 0 %}
-      {% trans "All" context "All [Teams]" %}
-    {% else %}
-      {% trans "Teams" %}
+  <div class="d-inline-flex flex-wrap align-items-center gap-1" role="group" aria-label="{% trans 'Teams' %}">
+    {% if tournament.break_categories_nongeneral.count > 0 or tournament.breakcategory_set.count > 0 %}
+      <span class="tc-pixel-badge tc-pixel-badge-forest tc-pixel-font">{% trans "Teams" %}</span>
     {% endif %}
-  </a>
-  {% if tournament.breakcategory_set.count > 0 %}
-    <a class="btn btn-outline-primary"
-       href="{% roundurl 'standings-team-categories' current_round %}">
-      {% trans "All Categories" %}
+    <a class="btn btn-sm btn-outline-primary {% if standings_team_nav %}active{% endif %}"
+       href="{% roundurl 'standings-team' current_round %}">
+      {% if tournament.break_categories_nongeneral.count > 0 %}
+        {% trans "All" context "All [Teams]" %}
+      {% else %}
+        {% trans "Teams" %}
+      {% endif %}
     </a>
-  {% endif %}
-  {% for category in tournament.break_categories_nongeneral %}
-    <a class="btn btn-outline-primary"
-       href="{% roundurl 'standings-break-category' round=current_round category=category.slug %}">
-      {{ category.name }}
-    </a>
-  {% endfor %}
-</div>
+    {% if tournament.breakcategory_set.count > 0 %}
+      <a class="btn btn-sm btn-outline-primary"
+         href="{% roundurl 'standings-team-categories' current_round %}">
+        {% trans "All Categories" %}
+      </a>
+    {% endif %}
+    {% for category in tournament.break_categories_nongeneral %}
+      <a class="btn btn-sm btn-outline-primary"
+         href="{% roundurl 'standings-break-category' round=current_round category=category.slug %}">
+        {{ category.name }}
+      </a>
+    {% endfor %}
+  </div>
 
-<div class="btn-group flex-wrap">
-  {% if tournament.speakercategory_set.all.count > 0 or pref.reply_scores_enabled or tournament.substantive_score_criteria %}
-    <div class="btn btn-outline-primary disabled">{% trans "Speakers" %}</div>
-  {% endif %}
-  <a class="btn btn-outline-primary {% if standings_speaker_nav %}active{% endif %}"
-     href="{% roundurl 'standings-speaker' current_round %}">
+  <div class="d-inline-flex flex-wrap align-items-center gap-1" role="group" aria-label="{% trans 'Speakers' %}">
+    {% if tournament.speakercategory_set.all.count > 0 or pref.reply_scores_enabled or tournament.substantive_score_criteria %}
+      <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">{% trans "Speakers" %}</span>
+    {% endif %}
+    <a class="btn btn-sm btn-outline-primary {% if standings_speaker_nav %}active{% endif %}"
+       href="{% roundurl 'standings-speaker' current_round %}">
+      {% if pref.reply_scores_enabled %}
+        {% trans "Substantives" context "Substantive speeches" %}
+      {% elif tournament.speakercategory_set.all.count > 0 %}
+        {% trans "All" context "All [Speakers]" %}
+      {% else %}
+        {% trans "Speakers" %}
+      {% endif %}
+    </a>
+    {% if tournament.speakercategory_set.count > 0 %}
+      <a class="btn btn-sm btn-outline-primary"
+         href="{% roundurl 'standings-speaker-categories' current_round %}">
+        {% trans "All Categories" %}
+      </a>
+    {% endif %}
+    {% for category in tournament.speakercategory_set.all %}
+      <a class="btn btn-sm btn-outline-primary"
+         href="{% roundurl 'standings-speaker-category' round=current_round category=category.slug %}">
+        {% blocktrans trimmed with category=category.name %}
+          {{ category }}
+        {% endblocktrans %}
+      </a>
+    {% endfor %}
     {% if pref.reply_scores_enabled %}
-      {% trans "Substantives" context "Substantive speeches" %}
-    {% elif tournament.speakercategory_set.all.count > 0 %}
-      {% trans "All" context "All [Speakers]" %}
-    {% else %}
-      {% trans "Speakers " %}
+      <a class="btn btn-sm btn-outline-primary {% if standings_reply_nav %}active{% endif %}"
+         href="{% roundurl 'standings-reply' current_round %}">
+        {% trans "Replies" %}
+      </a>
     {% endif %}
-  </a>
-  {% if tournament.speakercategory_set.count > 0 %}
-    <a class="btn btn-outline-primary"
-       href="{% roundurl 'standings-speaker-categories' current_round %}">
-      {% trans "All Categories" %}
-    </a>
-  {% endif %}
-  {% for category in tournament.speakercategory_set.all %}
-    <a class="btn btn-outline-primary"
-       href="{% roundurl 'standings-speaker-category' round=current_round category=category.slug %}">
-      {% blocktrans trimmed with category=category.name %}
-        {{ category }}
-      {% endblocktrans %}
-    </a>
-  {% endfor %}
-  {% if pref.reply_scores_enabled %}
-    <a class="btn btn-outline-primary {% if standings_reply_nav %}active{% endif %}"
-       href="{% roundurl 'standings-reply' current_round %}">
-      {% trans "Replies" %}
-    </a>
-  {% endif %}
-  {% for criterion in tournament.substantive_score_criteria %}
-    <a class="btn btn-outline-primary"
-       href="{% roundurl 'standings-criterion' round=current_round criterion=criterion.seq %}">
-      {% blocktrans trimmed with criterion=criterion.name %}
-        {{ criterion }}
-      {% endblocktrans %}
-    </a>
-  {% endfor %}
-</div>
+    {% for criterion in tournament.substantive_score_criteria %}
+      <a class="btn btn-sm btn-outline-primary"
+         href="{% roundurl 'standings-criterion' round=current_round criterion=criterion.seq %}">
+        {% blocktrans trimmed with criterion=criterion.name %}
+          {{ criterion }}
+        {% endblocktrans %}
+      </a>
+    {% endfor %}
+  </div>
 
-{% if pref.enable_motion_reuse %}
-  <div class="btn-group">
-    <a class="btn btn-outline-primary {% if motions_statistics_nav %}active{% endif %}" href="{% tournamenturl 'motions-global-statistics' %}">
-      {% trans "Motions" %}
-    </a>
-    <a class="btn btn-outline-primary {% if motions_statistics_nav %}active{% endif %}" href="{% tournamenturl 'motions-statistics' %}">
-      {% trans "By Round" %}
+  <div class="d-inline-flex flex-wrap align-items-center gap-1" role="group" aria-label="{% trans 'Motions and Diversity' %}">
+    {% if pref.enable_motion_reuse %}
+      <a class="btn btn-sm btn-outline-primary {% if motions_statistics_nav %}active{% endif %}"
+         href="{% tournamenturl 'motions-global-statistics' %}">
+        {% trans "Motions" %}
+      </a>
+      <a class="btn btn-sm btn-outline-primary {% if motions_statistics_nav %}active{% endif %}"
+         href="{% tournamenturl 'motions-statistics' %}">
+        {% trans "By Round" %}
+      </a>
+    {% else %}
+      <a class="btn btn-sm btn-outline-primary {% if motions_statistics_nav %}active{% endif %}"
+         href="{% tournamenturl 'motions-statistics' %}">
+        {% trans "Motions" %}
+      </a>
+    {% endif %}
+    <a class="btn btn-sm btn-outline-primary {% if standings_diversity_nav %}active{% endif %}"
+       href="{% roundurl 'standings-diversity' current_round %}">
+      {% trans "Diversity" %}
     </a>
   </div>
-{% endif %}
 
-<div class="btn-group">
-
-  {% if not pref.enable_motion_reuse %}
-    <a class="btn btn-outline-primary {% if motions_statistics_nav %}active{% endif %}"
-       href="{% tournamenturl 'motions-statistics' %}">
-      {% trans "Motions" %}
-    </a>
-  {% endif %}
-  <a class="btn btn-outline-primary {% if standings_diversity_nav %}active{% endif %}"
-     href="{% roundurl 'standings-diversity' current_round %}">
-    {% trans "Diversity" %}
-  </a>
-
-</div>
+</nav>

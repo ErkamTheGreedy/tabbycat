@@ -1,1 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256"><defs><style>.cls-1{fill:none;}.cls-2{opacity:0.5;}.cls-3{fill:#fff;}.cls-4{clip-path:url(#clip-path);}.cls-5{fill:url(#linear-gradient);}.cls-6{fill:#e8e8e8;}.cls-7{opacity:0.33;}.cls-8{fill:#333;}</style><clipPath id="clip-path"><circle id="SVGID" class="cls-1" cx="128" cy="128" r="123"/></clipPath><linearGradient id="linear-gradient" x1="128" y1="264.14" x2="128" y2="-8.14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ad0067"/><stop offset="0.51" stop-color="#c00072"/><stop offset="0.68" stop-color="#d32786"/><stop offset="0.89" stop-color="#e8549c"/><stop offset="1" stop-color="#f065a5"/></linearGradient></defs><title>logo-local</title><g id="Logo"><g class="cls-2"><path class="cls-3" d="M128,7.5a120.51,120.51,0,0,1,85.21,205.71A120.51,120.51,0,0,1,42.79,42.79,119.71,119.71,0,0,1,128,7.5m0-2A122.5,122.5,0,1,0,250.5,128,122.51,122.51,0,0,0,128,5.5Z"/></g><g class="cls-4"><rect class="cls-5" x="-7.13" y="-8.14" width="270.25" height="272.28"/><path class="cls-3" d="M132.5,175.3A204.48,204.48,0,0,0,136,213c4.08,21.71,11.59,41.09,21.55,56.6l-97.59-1.46-9.41-22.91a204.56,204.56,0,0,1-3.46-37.74c0-51.91,18.92-96.85,46.49-118.67,11.37-9,24.21-14.06,37.81-14.06"/><path class="cls-3" d="M58,161.71l131.72-3.32A11.69,11.69,0,0,0,192.83,145c-1.34-3.66-5.21-5.71-5.21-5.71-6.81-3.8-11.94-6.81-12.59-21.94,0,0,2.63-17.75-33-28.49,0,0-7.66-4.72-8.14-7.24"/><path class="cls-3" d="M84.49,99.06s20-44.66,43.78-51.19c0,0,1.52-.2,1.39,1.24a68,68,0,0,0-.1,12C130.92,77.38,138,91,147.28,97.15l-.95,32.34"/><path class="cls-3" d="M135.07,208.07c-1.18-8.83-3.58-22.81,17.47-19.87,0,0,6.12.29,10-.81C172,184.73,184,176.29,189.74,163a61.47,61.47,0,0,0,3.31-10H58"/><path class="cls-6" d="M112.88,273.33c16.89-49.43-3.23-70.37-3.23-70.37-16.6-22.08-2.26-36.66-2.26-36.66C127.06,190,154.75,187.81,155,188a25.66,25.66,0,0,0-7.3.09,11.94,11.94,0,0,0-9.82,13c1.14,11.33,4.66,37,24.57,69.22"/></g><g class="cls-7"><path class="cls-8" d="M128,7a121,121,0,0,1,85.56,206.56A121,121,0,0,1,42.44,42.44,120.22,120.22,0,0,1,128,7m0-2A123,123,0,1,0,251,128,123,123,0,0,0,128,5Z"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none" role="img" aria-label="Yeşilay × Tabbycat (DEV)">
+  <defs>
+    <linearGradient id="tcLocalLogoBg" x1="20" y1="248" x2="236" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#003E3E"/>
+      <stop offset="0.52" stop-color="#006665"/>
+      <stop offset="1" stop-color="#02ADB3"/>
+    </linearGradient>
+    <linearGradient id="tcLocalLogoCrescent" x1="24" y1="224" x2="210" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#009E3C"/>
+      <stop offset="0.55" stop-color="#00AE42"/>
+      <stop offset="1" stop-color="#10E85E"/>
+    </linearGradient>
+  </defs>
+  <title>Yeşilay × Tabbycat (DEV)</title>
+  <rect x="6" y="6" width="244" height="244" rx="52" fill="url(#tcLocalLogoBg)"/>
+  <rect x="14" y="14" width="228" height="228" rx="44" stroke="#62F2F7" stroke-opacity="0.34" stroke-width="3"/>
+  <rect x="206" y="28" width="10" height="10" fill="#62F2F7" fill-opacity="0.95"/>
+  <rect x="192" y="28" width="8" height="8" fill="#BBFF97" fill-opacity="0.55"/>
+  <g transform="translate(24 24) scale(5.78)">
+    <path class="tc-yesilay-crescent" d="M23.1 31.82C15.46 31.82 9.26 25.63 9.26 17.98C9.26 10.33 15.45 4.14 23.1 4.14C27.23 4.14 30.93 5.95 33.46 8.81C30.32 3.54 24.57 0 17.98 0C8.05 0 0 8.05 0 17.98C0 27.91 8.05 35.96 17.98 35.96C24.56 35.96 30.32 32.42 33.45 27.14C30.92 30 27.21 31.81 23.09 31.81" fill="url(#tcLocalLogoCrescent)"/>
+  </g>
+  <!-- Sleek Pixel-Art Cyber Tabbycat (11x9 grid, u=9.5, ox=108, oy=85) -->
+  <g shape-rendering="crispEdges">
+    <rect x="108" y="85" width="9.5" height="9.5" fill="#FFFFFF"/>
+    <rect x="203" y="85" width="9.5" height="9.5" fill="#FFFFFF"/>
+    <rect x="108" y="94.5" width="19" height="9.5" fill="#FFFFFF"/>
+    <rect x="193.5" y="94.5" width="19" height="9.5" fill="#FFFFFF"/>
+    <rect x="108" y="104" width="28.5" height="9.5" fill="#FFFFFF"/>
+    <rect x="184" y="104" width="28.5" height="9.5" fill="#FFFFFF"/>
+    <rect x="115" y="99" width="8" height="10" fill="#62F2F7"/>
+    <rect x="197.5" y="99" width="8" height="10" fill="#62F2F7"/>
+    <rect x="108" y="113.5" width="104.5" height="38" fill="#FFFFFF"/>
+    <rect x="117.5" y="151.5" width="85.5" height="9.5" fill="#FFFFFF"/>
+    <rect x="127" y="161" width="66.5" height="9.5" fill="#FFFFFF"/>
+    <rect x="136.5" y="166" width="47.5" height="4.5" fill="#C9F7F8"/>
+    <rect x="146" y="113.5" width="9.5" height="7" fill="#02ADB3" fill-opacity="0.3"/>
+    <rect x="165" y="113.5" width="9.5" height="7" fill="#02ADB3" fill-opacity="0.3"/>
+    <rect x="127" y="123" width="19" height="19" fill="#003E3E"/>
+    <rect x="174.5" y="123" width="19" height="19" fill="#003E3E"/>
+    <rect x="127" y="137" width="19" height="5" fill="#10E85E"/>
+    <rect x="174.5" y="137" width="19" height="5" fill="#10E85E"/>
+    <rect x="129.5" y="125.5" width="7" height="7" fill="#62F2F7"/>
+    <rect x="177" y="125.5" width="7" height="7" fill="#62F2F7"/>
+    <rect x="155.5" y="142" width="9.5" height="7" fill="#02ADB3"/>
+    <rect x="108" y="135" width="7" height="3.5" fill="#004D4C" fill-opacity="0.28"/>
+    <rect x="108" y="143" width="7" height="3.5" fill="#004D4C" fill-opacity="0.2"/>
+    <rect x="205.5" y="135" width="7" height="3.5" fill="#004D4C" fill-opacity="0.28"/>
+    <rect x="205.5" y="143" width="7" height="3.5" fill="#004D4C" fill-opacity="0.2"/>
+    <!-- Compact pixel DEV corner pip tucked cleanly into bottom-right -->
+    <rect x="170" y="206" width="68" height="32" fill="#002A2A"/>
+    <rect x="170" y="206" width="68" height="3.5" fill="#62F2F7"/>
+    <!-- D -->
+    <rect x="179" y="214" width="3.5" height="18" fill="#62F2F7"/>
+    <rect x="182.5" y="214" width="7" height="3.5" fill="#62F2F7"/>
+    <rect x="182.5" y="228.5" width="7" height="3.5" fill="#62F2F7"/>
+    <rect x="189.5" y="217.5" width="3.5" height="11" fill="#62F2F7"/>
+    <!-- E -->
+    <rect x="198" y="214" width="3.5" height="18" fill="#62F2F7"/>
+    <rect x="201.5" y="214" width="10.5" height="3.5" fill="#62F2F7"/>
+    <rect x="201.5" y="221" width="7" height="3.5" fill="#62F2F7"/>
+    <rect x="201.5" y="228.5" width="10.5" height="3.5" fill="#62F2F7"/>
+    <!-- V -->
+    <rect x="217" y="214" width="3.5" height="11" fill="#10E85E"/>
+    <rect x="227.5" y="214" width="3.5" height="11" fill="#10E85E"/>
+    <rect x="220.5" y="225" width="3.5" height="3.5" fill="#10E85E"/>
+    <rect x="224" y="225" width="3.5" height="3.5" fill="#10E85E"/>
+    <rect x="222.25" y="228.5" width="3.5" height="3.5" fill="#10E85E"/>
+  </g>
+</svg>

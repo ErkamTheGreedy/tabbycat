@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block head-title %}<span class="emoji">👋</span> {% trans "Welcome!" %}{% endblock %}
-{% block page-title %}Home{% endblock %}
+{% block head-title %}{% trans "Welcome!" %}{% endblock %}
+{% block page-title %}{% trans "Home" %}{% endblock %}
 
 {% block page-alerts %}
   {% include 'errors/database_limit_warning.html' %}
@@ -11,96 +11,124 @@
 
 {% block content %}
 
-{% for tournament in tournaments %}
-  {% include "tournament_index_links.html" %}
-{% empty %}
-
-  <div class="list-group">
-    {% if user.is_authenticated and not has_inactive %}
-
-      {% blocktrans trimmed asvar text %}
-        It looks like there aren't any tournaments on this site. Would you like to create one?
-      {% endblocktrans %}
-      {% url 'tournament-create' as url %}
-      {% include "components/item-action.html" with alone=True type="success" to_complete=True %}
-
-    {% else %}
-
-      {% if inactive %}
-        {% blocktrans trimmed asvar p1 %}
-          There are currently no active tournaments set up on this site.
-        {% endblocktrans %}
-      {% else %}
-        {% blocktrans trimmed asvar p1 %}
-          There are currently no tournaments set up on this site.
-        {% endblocktrans %}
-      {% endif %}
-      {% include "components/explainer-card.html" with type="info" %}
-
-    {% endif %}
-  </div>
-
-{% endfor %}
-
-{% if inactive %}
-  <div class="list-group">
-    {% trans '(inactive)' as inactive_subtext %}
-    {% for tournament in inactive %}
-      {% include "tournament_index_links.html" with type="dark" subtext=inactive_subtext %}
-    {% endfor %}
-  </div>
-{% endif %}
-
-<div class="list-group mt-2">
-  {% if user.is_superuser %}
-
-    {% trans "New Tournament" as text %}{% url 'tournament-create' as url %}
-    {% include "components/item-action.html" with icon="circle-plus" %}
-
-    {% trans "Edit Database Area" as text %}{% url 'admin:index' as url %}
-    {% include "components/item-action.html" with icon="square-pen" %}
-
-    {% trans "Send a Test Email" as text %}{% url 'notifications-test-email' as url %}
-    {% include "components/item-action.html" with icon="send" %}
-
-    {% trans "Import DebateXML" as text %}{% url 'importer-archive' as url %}
-    {% include "components/item-action.html" with icon="archive" %}
-
-  {% endif %}
-</div>
-
-<div class="list-group mt-2">
-  {% if user.is_authenticated %}
-
-    {% blocktrans asvar text %}Get API Token / Change Password ({{ user }}){% endblocktrans %}
-    {% url 'password_change' as url %}
-    {% include "components/item-action.html" with icon="rotate-cw" %}
-
-    <form id="logout-link-form" method="post" action="{% url 'logout' %}" class="list-group-item list-group-item-action text-primary">
-      {% csrf_token %}
-      <button type="submit" class="btn btn-link p-0 list-group-item-action text-primary">
-        <div class="row align-items-center">
-          <div class="col-auto pe-1">
-            <i data-icon="log-out"></i>
-          </div>
-
-          <div class="col ps-0 pe-0">
-            {% blocktrans %}Log Out ({{ user }}){% endblocktrans %}
-          </div>
-
-          <div class="col-auto pe-1">
-            <i data-icon="chevron-right"></i>
-          </div>
-        </div>
-      </button>
-    </form>
-
+  {% if tournaments %}
+    <section class="mb-4">
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+        <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+          <span class="tc-live-dot" aria-hidden="true"></span>
+          {% trans "Active Tournaments" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{{ tournaments|length }}</span>
+      </div>
+      <div class="tc-cmd-grid">
+        {% for tournament in tournaments %}
+          {% include "tournament_index_links.html" %}
+        {% endfor %}
+      </div>
+    </section>
   {% else %}
-
-    {% trans "Log In as Admin" as text %}{% url 'login' as url %}
-    {% include "components/item-action.html" with icon="log-in" %}
-
+    <section class="tc-hud-card card mb-4">
+      <div class="card-body py-4">
+        {% if user.is_authenticated and not has_inactive %}
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path class="tc-yesilay-crescent" d="M23.1 31.82C15.46 31.82 9.26 25.63 9.26 17.98C9.26 10.33 15.45 4.14 23.1 4.14C27.23 4.14 30.93 5.95 33.46 8.81C30.32 3.54 24.57 0 17.98 0C8.05 0 0 8.05 0 17.98C0 27.91 8.05 35.96 17.98 35.96C24.56 35.96 30.32 32.42 33.45 27.14C30.92 30 27.21 31.81 23.09 31.81" fill="#00AE42"/></svg>
+              <div>
+                <h5 class="mb-1">{% trans "No tournaments yet" %}</h5>
+                <p class="text-muted mb-0">
+                  {% blocktrans trimmed %}
+                    It looks like there aren't any tournaments on this site. Would you like to create one?
+                  {% endblocktrans %}
+                </p>
+              </div>
+            </div>
+            <a href="{% url 'tournament-create' %}" class="btn btn-success">
+              <i data-icon="circle-plus"></i>
+              {% trans "New Tournament" %}
+            </a>
+          </div>
+        {% else %}
+          <div class="d-flex align-items-center gap-3">
+            <i data-icon="info" class="text-info"></i>
+            <p class="mb-0">
+              {% if inactive %}
+                {% blocktrans trimmed %}
+                  There are currently no active tournaments set up on this site.
+                {% endblocktrans %}
+              {% else %}
+                {% blocktrans trimmed %}
+                  There are currently no tournaments set up on this site.
+                {% endblocktrans %}
+              {% endif %}
+            </p>
+          </div>
+        {% endif %}
+      </div>
+    </section>
   {% endif %}
-</div>
+
+  {% if inactive %}
+    <section class="mb-4">
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+        <h5 class="tc-hud-section-title mb-0 text-muted">
+          {% trans "Inactive Tournaments" %}
+        </h5>
+        <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{{ inactive|length }}</span>
+      </div>
+      <div class="tc-cmd-grid">
+        {% trans '(inactive)' as inactive_subtext %}
+        {% for tournament in inactive %}
+          {% include "tournament_index_links.html" with is_inactive=True subtext=inactive_subtext %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="tc-toolbar-dock tc-hud-card card mt-3">
+    <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+      {% if user.is_superuser %}
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="tc-pixel-badge tc-pixel-badge-forest tc-pixel-font me-1">{% trans "SYS" %}</span>
+          <a href="{% url 'tournament-create' %}" class="btn btn-sm btn-primary">
+            <i data-icon="circle-plus"></i>
+            {% trans "New Tournament" %}
+          </a>
+          <a href="{% url 'admin:index' %}" class="btn btn-sm btn-outline-secondary">
+            <i data-icon="database"></i>
+            {% trans "Edit Database Area" %}
+          </a>
+          <a href="{% url 'notifications-test-email' %}" class="btn btn-sm btn-outline-secondary">
+            <i data-icon="send"></i>
+            {% trans "Send a Test Email" %}
+          </a>
+          <a href="{% url 'importer-archive' %}" class="btn btn-sm btn-outline-secondary">
+            <i data-icon="archive"></i>
+            {% trans "Import DebateXML" %}
+          </a>
+        </div>
+      {% endif %}
+
+      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+        {% if user.is_authenticated %}
+          <a href="{% url 'password_change' %}" class="btn btn-sm btn-outline-primary">
+            <i data-icon="rotate-cw"></i>
+            {% blocktrans %}Get API Token / Change Password ({{ user }}){% endblocktrans %}
+          </a>
+          <form id="logout-link-form" method="post" action="{% url 'logout' %}" class="d-inline m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger">
+              <i data-icon="log-out"></i>
+              {% blocktrans %}Log Out ({{ user }}){% endblocktrans %}
+            </button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn btn-sm btn-primary">
+            <i data-icon="log-in"></i>
+            {% trans "Log In as Admin" %}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
 
 {% endblock content %}

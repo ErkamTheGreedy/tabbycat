@@ -127,13 +127,13 @@ const streamScan = () => {
       if (result.box) {
         Quagga.ImageDebug.drawPath(
           result.box, { x: 0, y: 1 }, drawingCtx,
-          { color: '#663da0', lineWidth: 4 },
+          { color: '#00ae42', lineWidth: 4 },
         )
       }
       if (result.codeResult && result.codeResult.code) {
         Quagga.ImageDebug.drawPath(
           result.line, { x: 'x', y: 'y' }, drawingCtx,
-          { color: '#00bf8a', lineWidth: 8 },
+          { color: '#10e85e', lineWidth: 8 },
         )
       }
     }
@@ -203,14 +203,14 @@ onBeforeUnmount(() => {
         <div class="flex-fill pe-2">
           <button
             v-if="!liveScanning"
-            class="btn btn-block btn-success"
+            class="btn w-100 btn-success"
             @click="toggleScan"
           >
             {{ gettext('Scan Using Camera') }}
           </button>
           <button
             v-if="liveScanning"
-            class="btn btn-block btn-danger"
+            class="btn w-100 btn-danger"
             @click="toggleScan"
           >
             {{ gettext('Stop Camera Scan') }}
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
           class="flex-fill ps-2"
         >
           <button
-            class="btn btn-block btn-success"
+            class="btn w-100 btn-success"
             @click="unMute"
           >
             {{ gettext('Turn On Sounds') }}

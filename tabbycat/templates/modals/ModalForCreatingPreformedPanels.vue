@@ -29,26 +29,54 @@ const actionLabel = computed(() => (props.panelsExist
     class="modal fade"
     tabindex="-1"
     role="dialog"
+    aria-labelledby="confirmCreatePreformedPanelsModalLabel"
     aria-hidden="true"
   >
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-body text-center p-4">
-          <p class="lead">
-            {{ actionLabel }}
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content tc-hud-card overflow-hidden">
+        <div class="modal-header align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">
+              {{ gettext('PANELS') }}
+            </span>
+            <h5
+              id="confirmCreatePreformedPanelsModalLabel"
+              class="modal-title mb-0"
+            >
+              {{ actionLabel }}
+            </h5>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            :aria-label="gettext('Close')"
+          />
+        </div>
+
+        <div class="modal-body p-4">
+          <p
+            v-if="introText"
+            class="small text-muted mb-2"
+          >
+            {{ introText }}
           </p>
-          <p v-if="panelsExist">
-            {{ gettext(`Re-estimate the general brackets and liveness of the existing preformed
-                              panels using the latest results. Panels keep their adjudicators and
-                              priorities, and new panels are added if more debates are expected.`) }}
+          <p
+            v-if="panelsExist"
+            class="mb-4"
+          >
+            {{ gettext('Re-estimate the general brackets and liveness of the existing preformed panels using the latest results. Panels keep their adjudicators and priorities, and new panels are added if more debates are expected.') }}
           </p>
-          <p v-else>
-            {{ gettext(`Create preformed panels by estimating the general brackets that will
-                              occur during this round.`) }}
+          <p
+            v-else
+            class="mb-4"
+          >
+            {{ gettext('Create preformed panels by estimating the general brackets that will occur during this round.') }}
           </p>
           <button
             type="submit"
-            :class="['btn btn-block btn-success', loading ? 'disabled': '']"
+            :class="['btn btn-success w-100', loading ? 'disabled' : '']"
+            :disabled="loading"
             @click="performWSAction()"
           >
             {{ loading ? gettext('Loading...') : actionLabel }}

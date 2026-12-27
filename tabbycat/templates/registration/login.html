@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load add_field_css i18n %}
 
-{% block page-title %}🔓{% trans "Login" context "page title" %}{% endblock %}
-{% block head-title %}{% endblock %}
+{% block page-title %}{% trans "Login" context "page title" %}{% endblock %}
+{% block header %}{% endblock %}
 
 {% block nav %}{% endblock %}
 {% block page-alerts %}
@@ -17,20 +17,59 @@
 
 {% block content %}
 
-  <div class="row">
+  <div class="row justify-content-center py-4 py-md-5">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
 
-    <div class="col-md-3"></div>
-    <div class="col-md-6">
-      <div class="card">
+      <div class="tc-hud-card tc-hud-hero overflow-hidden">
+        <div class="p-4 border-bottom">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              {% if on_local %}
+                {% include "nav/logo_local.html" with width=42 height=42 alt="Yeşilay × Tabbycat" class="flex-shrink-0" %}
+              {% else %}
+                {% include "nav/logo.html" with width=42 height=42 alt="Yeşilay × Tabbycat" class="flex-shrink-0" %}
+              {% endif %}
+              {% include "nav/yesilay_logo.html" with height=26 alt="Yeşilay" class="flex-shrink-0" %}
+            </div>
+            <button class="theme-toggle btn btn-sm btn-outline-secondary d-inline-flex align-items-center p-1"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="{% trans 'Toggle theme' %}"
+                    title="{% trans 'Toggle theme' %}">
+              <span class="theme-option" data-theme-option="light">
+                <i data-icon="sun" aria-hidden="true"></i>
+                <span class="visually-hidden">{% trans "Light theme" %}</span>
+              </span>
+              <span class="theme-option" data-theme-option="dark">
+                <i data-icon="moon" aria-hidden="true"></i>
+                <span class="visually-hidden">{% trans "Dark theme" %}</span>
+              </span>
+              <span class="theme-option" data-theme-option="auto">
+                <i data-icon="monitor" aria-hidden="true"></i>
+                <span class="visually-hidden">{% trans "System theme" %}</span>
+              </span>
+            </button>
+          </div>
 
-        <div class="list-group list-group-flush">
-        <form id="login" action="." method="POST">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="tc-pixel-badge tc-pixel-badge-emerald">
+              <span class="tc-live-dot" aria-hidden="true"></span>
+              TABBYCAT // AUTH
+            </span>
+            <span class="tc-brand-chip tc-mono">115 YEDAM</span>
+          </div>
 
-          {% trans "Log in to Tabbycat" context "page title" as title %}
-          {% include "components/form-title.html" with icon="lock" %}
+          <h1 class="h4 fw-bold mb-1 d-flex align-items-center gap-2">
+            <i data-icon="lock" aria-hidden="true"></i>
+            {% trans "Log in to Tabbycat" context "page title" %}
+          </h1>
+          <p class="text-muted small mb-0">
+            {% trans "Enter your tournament credentials to access the command panel." %}
+          </p>
+        </div>
 
-          <div class="list-group-item pt-4 pb-4">
-
+        <form id="login" action="." method="POST" class="list-group list-group-flush">
+          <div class="list-group-item py-4 px-4 border-0">
             {% csrf_token %}
 
             {% if form.errors %}
@@ -41,7 +80,6 @@
             {% endif %}
 
             {% if next %}
-
               {% if user.is_authenticated %}
                 {% trans "Your account doesn't have access to this page. To proceed, please log in with an account that has access." as message %}
                 {% include "components/alert.html" with type="warning" %}
@@ -54,7 +92,6 @@
             {% for field in form %}
               {% include "components/form-field.html" %}
             {% endfor %}
-
           </div>
 
           <input type="hidden" name="next" value="{{ next }}" />
@@ -62,13 +99,17 @@
           {% trans "I forgot my password" context "button" as subtitle %}
           {% url 'password_reset' as suburl %}
           {% include "components/form-submit.html" %}
-
         </form>
-        </div>
       </div>
-    </div>
-    <div class="col-md-3"></div>
 
+      <div class="text-center mt-3">
+        <a href="/" class="small text-muted text-decoration-none d-inline-flex align-items-center gap-1">
+          <i data-icon="house" aria-hidden="true"></i>
+          {% trans "Back to site home" %}
+        </a>
+      </div>
+
+    </div>
   </div>
 
 {% endblock %}

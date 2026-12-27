@@ -32,7 +32,7 @@
       });
 
       document.addEventListener('click', function(event) {
-        if (!event.target.closest('#theme-toggle')) return;
+        if (!event.target.closest('#theme-toggle, [data-theme-toggle]')) return;
         mode = modes[(modes.indexOf(mode) + 1) % modes.length];
         applyTheme();
         try {
@@ -70,13 +70,18 @@
   {% endblock %}
 
 
+  <meta name="theme-color" content="{% if on_local %}#006665{% else %}#124734{% endif %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap">
   <link rel="preload" href="{% static 'fonts/Inter-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   {% if on_local %}
   <link rel="icon" type="image/svg+xml" href="{% static 'logo-local.svg' %}" sizes="any" />
-  <link rel="mask-icon" href="{% static 'safari-tab.svg' %}" color="#c00072">
+  <link rel="mask-icon" href="{% static 'safari-tab.svg' %}" color="#02adb3">
   {% else %}
   <link rel="icon" type="image/svg+xml" href="{% static 'logo.svg' %}" sizes="any" />
-  <link rel="mask-icon" href="{% static 'safari-tab.svg' %}" color="rgb(102, 61, 160)">
+  <link rel="mask-icon" href="{% static 'safari-tab.svg' %}" color="#00ae42">
   {% endif %}
   <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}{% if debug %}?v={% now 'U' %}{% endif %}" />
   {% block extra-css %}{% endblock %}
@@ -135,22 +140,26 @@
     {% endif %}
 
     {% block header %}
-      <div class="row d-print-none {% if user_role == "admin" %}mb-md-3{% endif %}" id="pageTitle">
+      <div class="row d-print-none border-bottom mb-3 {% if user_role == "admin" %}mb-md-3{% endif %}" id="pageTitle">
 
-        <div class="col-md m-3 h2 d-flex align-items-center">
-
-          <div class="min-height: 100px;">
-            {% if page_title %}
-              {% if page_emoji %}<span class="emoji">{{ page_emoji }}</span>{% endif %}
-              {{ page_title }}
-            {% else %}
-              {% block head-title %}{% endblock %}
-            {% endif %}
-            {% if page_subtitle %}
-              <small class="text-muted d-md-inline d-block">{{ page_subtitle }}</small>
-            {% else %}
-              <small class="text-muted d-md-inline d-block">{% block sub-title %}{% endblock %}</small>
-            {% endif %}
+        <div class="col-12 py-3 px-3 d-flex align-items-center gap-2">
+          {% include "nav/yesilay_crescent.html" with size=18 alt="Yeşilay" class="flex-shrink-0 d-none d-sm-inline-block" %}
+          <div class="min-w-0 flex-grow-1">
+            <div class="h2 mb-0 d-flex flex-wrap align-items-baseline gap-2">
+              <span>
+                {% if page_title %}
+                  {% if page_emoji %}<span class="emoji">{{ page_emoji }}</span>{% endif %}
+                  {{ page_title }}
+                {% else %}
+                  {% block head-title %}{% endblock %}
+                {% endif %}
+              </span>
+              {% if page_subtitle %}
+                <small class="text-muted fs-6 fw-normal d-md-inline d-block">{{ page_subtitle }}</small>
+              {% else %}
+                <small class="text-muted fs-6 fw-normal d-md-inline d-block">{% block sub-title %}{% endblock %}</small>
+              {% endif %}
+            </div>
           </div>
 
         </div>

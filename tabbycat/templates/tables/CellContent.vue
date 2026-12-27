@@ -69,6 +69,7 @@ const icon = computed(() => {
       v-else
       :data-bs-toggle="cellData.tooltip ? tooltip : ''"
       :data-bs-original-title="cellData.tooltip"
+      :data-original-title="cellData.tooltip || null"
       :title="cellData.tooltip"
     >
       <span

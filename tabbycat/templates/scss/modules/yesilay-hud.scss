@@ -1,0 +1,343 @@
+//------------------------------------------------------------------------------
+// Yeşilay × Tabbycat — Neo-Hilal Futuristic-Pixel Parliamentary HUD System
+//------------------------------------------------------------------------------
+
+:root {
+  --tc-font-sans: #{$font-family-sans-serif};
+  --tc-font-pixel: #{$font-family-pixel};
+  --tc-font-mono: #{$font-family-monospace};
+  --tc-yesilay-green: #{$yesilay-green};
+  --tc-yesilay-green-btn: #{$yesilay-green-btn};
+  --tc-yesilay-forest: #{$yesilay-forest};
+  --tc-yesilay-deep: #{$yesilay-deep};
+  --tc-yesilay-mint-electric: #{$yesilay-mint-electric};
+  --tc-yesilay-mint-soft: #{$yesilay-mint-soft};
+  --tc-yesilay-teal: #{$yesilay-teal};
+  --tc-yesilay-amber: #{$yesilay-amber};
+  --tc-yesilay-rose: #{$yesilay-rose};
+  --tc-hud-surface: #fff;
+  --tc-hud-surface-alt: #{$yesilay-mint-soft};
+  --tc-hud-border: #{$yesilay-sage-border};
+  --tc-hud-shadow: 0 6px 20px rgba(18, 71, 52, 0.05);
+  --tc-hud-shadow-hover: 0 10px 26px rgba(18, 71, 52, 0.09);
+  --tc-hud-lip-primary: #{$yesilay-green-lip};
+  --tc-hud-lip-teal: #056670;
+  --tc-hud-lip-amber: #9e6100;
+  --tc-hud-lip-rose: #99002b;
+  --tc-hud-lip-forest: #082319;
+}
+
+//------------------------------------------------------------------------------
+// Official Yeşilay Emblem & Wordmark (2026 Marka Kılavuzu p. 25)
+// Hilal stays #00ae42 in BOTH light and dark modes.
+//------------------------------------------------------------------------------
+
+.tc-yesilay-crescent {
+  fill: $yesilay-green !important;
+}
+
+.tc-yesilay-wordmark {
+  fill: #104533;
+  transition: fill 0.15s ease;
+}
+
+//------------------------------------------------------------------------------
+// Typography Utilities
+//------------------------------------------------------------------------------
+
+.tc-pixel-font {
+  font-family: var(--tc-font-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.tc-mono {
+  font-family: var(--tc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+//------------------------------------------------------------------------------
+// Stepped Pixel-Corner Badges
+//------------------------------------------------------------------------------
+
+.tc-pixel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  font-family: var(--tc-font-pixel);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 0;
+  color: $yesilay-forest;
+  background-color: $yesilay-mint-soft;
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px),
+    0 4px,
+    4px 4px
+  );
+}
+
+.tc-pixel-badge.tc-mono {
+  font-family: var(--tc-font-mono);
+}
+
+.tc-pixel-badge-emerald {
+  background-color: $yesilay-green-btn;
+  color: #fff;
+}
+
+.tc-pixel-badge-teal {
+  background-color: $yesilay-teal-dark;
+  color: #fff;
+}
+
+.tc-pixel-badge-amber {
+  background-color: $yesilay-amber;
+  color: $yesilay-ink;
+}
+
+.tc-pixel-badge-rose {
+  background-color: $yesilay-rose;
+  color: #fff;
+}
+
+.tc-pixel-badge-forest {
+  background-color: $yesilay-forest;
+  color: #fff;
+}
+
+//------------------------------------------------------------------------------
+// Command Cards & Hero Banner (Localized Halftone Corner Accent)
+//------------------------------------------------------------------------------
+
+.tc-hud-card {
+  position: relative;
+  background-color: var(--tc-hud-surface);
+  border: 1px solid var(--tc-hud-border);
+  border-radius: 0.375rem;
+  box-shadow: var(--tc-hud-shadow);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+a.tc-hud-card:hover,
+button.tc-hud-card:hover,
+.tc-hud-card-interactive:hover {
+  border-color: rgba($yesilay-green, 0.55);
+  box-shadow: var(--tc-hud-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.tc-hud-hero {
+  position: relative;
+  background: linear-gradient(135deg, #fff 0%, #f5fbf7 100%);
+  border: 1px solid var(--tc-hud-border);
+  border-top: 3px solid $yesilay-green;
+  border-radius: 0.375rem;
+  box-shadow: var(--tc-hud-shadow);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(320px, 55%);
+    height: 100%;
+    max-height: 220px;
+    border-top-right-radius: 0.35rem;
+    background-image: radial-gradient(rgba(0, 174, 66, 0.14) 1.25px, transparent 1.25px);
+    background-size: 12px 12px;
+    mask-image: radial-gradient(circle at top right, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.tc-hud-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: $yesilay-forest;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background-color: $yesilay-green;
+    box-shadow: 0 0 0 2px rgba($yesilay-green, 0.18);
+  }
+
+  &:has(.tc-live-dot, .svg-icon, svg, [data-icon])::before {
+    display: none;
+  }
+}
+
+//------------------------------------------------------------------------------
+// Responsive Command Grid & Toolbar Dock
+//------------------------------------------------------------------------------
+
+.tc-cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.tc-toolbar-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--tc-hud-surface);
+  border: 1px solid var(--tc-hud-border);
+  border-radius: 0.375rem;
+  box-shadow: 0 3px 12px rgba($yesilay-forest, 0.04);
+}
+
+.tc-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+//------------------------------------------------------------------------------
+// Live Pixel LED & Brand Attribution Chip
+//------------------------------------------------------------------------------
+@keyframes tc-live-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 2px rgba($yesilay-green, 0.22);
+  }
+
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 4px rgba($yesilay-green, 0.08);
+  }
+}
+
+.tc-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  vertical-align: middle;
+  background-color: $yesilay-green;
+  animation: tc-live-pulse 2s ease-in-out infinite;
+}
+
+.tc-pixel-badge-emerald .tc-live-dot,
+.tc-pixel-badge-forest .tc-live-dot {
+  background-color: #bbff97;
+}
+@media (prefers-reduced-motion: reduce) {
+
+  .tc-live-dot {
+    animation: none;
+  }
+}
+
+.tc-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--tc-hud-border);
+  border-radius: 0.25rem;
+  background-color: var(--tc-hud-surface-alt);
+  color: $yesilay-forest;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+//------------------------------------------------------------------------------
+// Tactile 3D HUD Buttons (Oyunla Yeşilay inspired)
+//------------------------------------------------------------------------------
+
+.btn-primary,
+.btn-success,
+.tc-btn-tactile {
+  border-radius: 4px;
+  font-weight: 600;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary,
+.btn-success,
+.tc-btn-tactile.btn-primary,
+.tc-btn-tactile.btn-success {
+  box-shadow: 0 2px 0 var(--tc-hud-lip-primary);
+
+  &:hover:not(:disabled):not(.disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 var(--tc-hud-lip-primary);
+  }
+
+  &:active:not(:disabled):not(.disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--tc-hud-lip-primary);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 2px 0 var(--tc-hud-lip-primary), $input-btn-focus-box-shadow;
+  }
+}
+
+.tc-btn-tactile {
+  box-shadow: 0 2px 0 var(--tc-hud-lip-forest);
+
+  &:active:not(:disabled):not(.disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--tc-hud-lip-forest);
+  }
+
+  &.btn-info {
+    box-shadow: 0 2px 0 var(--tc-hud-lip-teal);
+  }
+
+  &.btn-warning {
+    box-shadow: 0 2px 0 var(--tc-hud-lip-amber);
+  }
+
+  &.btn-danger {
+    box-shadow: 0 2px 0 var(--tc-hud-lip-rose);
+  }
+}
+
+// Soft depth on standard Bootstrap cards
+.card {
+  box-shadow: $card-box-shadow;
+}

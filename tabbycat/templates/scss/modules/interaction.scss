@@ -217,7 +217,7 @@
 }
 
 .checkInForm {
-  border: 1px solid rgba(0, 0, 0, 0.125);
+  border: 1px solid $yesilay-sage-border;
   border-top: 0;
   border-bottom: 0;
 }
@@ -228,6 +228,6 @@
   padding: 0.75rem 1.25rem;
 
   &:hover {
-    background-color: $gray-100 !important;
+    background-color: $yesilay-mint-soft !important;
   }
 }

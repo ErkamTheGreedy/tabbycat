@@ -9,13 +9,16 @@
 
 {% block content %}
 
-  <div class="row mb-4">
+  <div class="row g-3 mb-4">
 
-    <div class="col">
-      <div class="card">
+    <div class="col-lg-3 col-sm-6 mb-3">
+      <section class="tc-hud-card card h-100">
 
-        <div class="card-body">
-          <h5 class="card-title mb-0">{% trans "Adjudicator Allocations" %}</h5>
+        <div class="card-header d-flex align-items-center justify-content-between gap-2">
+          <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+            <i data-icon="user-check"></i>
+            {% trans "Adjudicator Allocations" %}
+          </h5>
         </div>
 
         <div class="list-group list-group-flush">
@@ -54,14 +57,17 @@
           {% endwith %}
         </div>
 
-      </div>
+      </section>
     </div>
 
-    <div class="col mt-md-0 mt-3">
-      <div class="card">
+    <div class="col-lg-3 col-sm-6 mb-3">
+      <section class="tc-hud-card card h-100">
 
-        <div class="card-body">
-          <h5 class="card-title mb-0">{% trans "Room Allocations" %}</h5>
+        <div class="card-header d-flex align-items-center justify-content-between gap-2">
+          <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+            <i data-icon="map-pin"></i>
+            {% trans "Room Allocations" %}
+          </h5>
         </div>
         <div class="list-group list-group-flush">
 
@@ -84,14 +90,18 @@
 
         </div>
 
-      </div>
+      </section>
     </div>
 
-    <div class="col mt-md-0 mt-3">
-      <div class="card">
+    <div class="col-lg-3 col-sm-6 mb-3">
+      <section class="tc-hud-card card h-100">
 
-        <div class="card-body">
-          <h5 class="card-title mb-0">{% trans "Preformed Panels" %}</h5>
+        <div class="card-header d-flex align-items-center justify-content-between gap-2">
+          <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+            <i data-icon="users"></i>
+            {% trans "Preformed Panels" %}
+          </h5>
+          <span class="tc-pixel-badge {% if preformed_panels_in_round > 0 %}tc-pixel-badge-teal{% else %}tc-pixel-badge-forest{% endif %} tc-pixel-font">{{ preformed_panels_in_round }}</span>
         </div>
 
         <div class="list-group list-group-flush">
@@ -124,16 +134,20 @@
 
         </div>
 
-      </div>
+      </section>
     </div>
 
     {% with sides_unconfirmed=round.num_debates_with_sides_unconfirmed %}
       {% if sides_unconfirmed > 0 and pref.draw_side_allocations != 'manual-ballot' %}
-        <div class="col mt-md-0 mt-3">
-          <div class="card">
+        <div class="col-lg-3 col-sm-6 mb-3">
+          <section class="tc-hud-card card h-100">
 
-            <div class="card-body">
-              <h5 class="card-title mb-0">{% trans "Side Allocations" %}</h5>
+            <div class="card-header d-flex align-items-center justify-content-between gap-2">
+              <h5 class="tc-hud-section-title mb-0 d-flex align-items-center gap-2">
+                <i data-icon="shuffle"></i>
+                {% trans "Side Allocations" %}
+              </h5>
+              <span class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font">{{ sides_unconfirmed }}</span>
             </div>
 
             <div class="list-group list-group-flush">
@@ -143,10 +157,11 @@
               {% plural %}
                 {{ ndebates }} debates do not have their sides confirmed.
               {% endblocktrans %}
-              {% include "components/item-info.html" with  nopad=True type="danger" %}
+              {% include "components/item-info.html" with nopad=True type="danger" %}
 
               {% roundurl 'edit-debate-teams' as url %}
-              {% include "components/item-action.html" with text="Allocate Sides" type="success" to_complete=True %}
+              {% trans "Allocate Sides" as allocate_sides_text %}
+              {% include "components/item-action.html" with text=allocate_sides_text type="success" to_complete=True %}
 
               {% trans "Confirm all sides as drawn" as text %}
               <form id="confirmAllSidesForm" method="POST" action="{% roundurl 'draw-confirm-sides' %}">{% csrf_token %}
@@ -155,7 +170,7 @@
 
             </div>
 
-          </div>
+          </section>
         </div>
       {% endif %}
     {% endwith %}

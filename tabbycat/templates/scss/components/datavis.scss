@@ -1,10 +1,10 @@
-
 .d3-graph {
 
   // Match the general typography
   .axis text {
     font-size: 11px;
-    font-family: $font-family-sans-serif;
+    font-family: $font-family-monospace;
+    font-variant-numeric: tabular-nums;
     fill: var(--bs-body-color);
   }
 
@@ -12,13 +12,13 @@
   .axis path,
   .axis line {
     fill: none;
-    stroke: #ccc;
+    stroke: var(--bs-border-color);
     shape-rendering: crispEdges;
   }
 }
 
 .d3-hover-black:hover {
-  fill: black;
+  fill: var(--bs-emphasis-color);
 }
 
 // Preventing flickering hover tooltips
@@ -27,35 +27,33 @@
 }
 
 // For feedback graph
-
 .d3-feedback-trend {
-  margin-bottom: -4px; // Correct for wierd height blow out
-  // For Feedback Page
+  margin-bottom: -4px; // Correct for weird height blow out
 
   .tick line,
   .axis line {
     fill: none;
-    stroke: #e6e6e6;
+    stroke: var(--bs-border-color);
   }
 }
 
 .position-display {
 
   &.chair {
-    background-color: #b10095; // Purpleish
+    background-color: $yesilay-forest; // Official Yeşilay forest (zero purple)
     color: #fff;
-    fill: #b10095;
+    fill: $yesilay-forest;
   }
 
   &.panellist {
-    background-color: $male;
+    background-color: $info; // Cyber-Teal
     color: #fff;
-    fill: $male;
+    fill: $info;
   }
 
   &.trainee {
-    background-color: $female;
-    color: #fff;
-    fill: $female;
+    background-color: $warning; // Trophy Amber
+    color: $yesilay-ink;
+    fill: $warning;
   }
 }

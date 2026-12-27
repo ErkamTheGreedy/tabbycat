@@ -1,23 +1,28 @@
 {% load debate_tags static i18n %}
 
-<nav class="navbar navbar-expand-lg navbar-light">
+<nav class="navbar navbar-expand-lg navbar-light px-3">
 
   {# Decisions about whether to show items in the menu are based on the role of the user (not the view). #}
   {% blocktrans trimmed asvar logo_alt %}
-    Tabbycat Logo
+    Yeşilay × Tabbycat
   {% endblocktrans %}
   {% if all_tournaments.count > 1 or user.is_authenticated %}
-    <div class="nav-item dropdown">
+    <div class="nav-item dropdown d-flex align-items-center gap-2">
 
-      <button class="btn btn-link me-2 p-0 navbar-brand dropdown-toggle" id="tournamentdrop"
+      <button class="btn btn-link p-0 navbar-brand dropdown-toggle d-inline-flex align-items-center gap-2 me-0" id="tournamentdrop"
               data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         {% if on_local %}
-          {% include "nav/logo_local.html" with width=33 height=33 alt=logo_alt %}
+          {% include "nav/logo_local.html" with width=34 height=34 alt=logo_alt class="flex-shrink-0" %}
         {% else %}
-          {% include "nav/logo.html" with width=33 height=33 alt=logo_alt %}
+          {% include "nav/logo.html" with width=34 height=34 alt=logo_alt class="flex-shrink-0" %}
         {% endif %}
-        {% if tournament %}{{ tournament }}{% else %}Tabbycat{% endif %}
+        <span>{% if tournament %}{{ tournament }}{% else %}Tabbycat{% endif %}</span>
       </button>
+
+      <span class="tc-brand-chip d-none d-sm-inline-flex" aria-label="Yeşilay">
+        {% include "nav/yesilay_crescent.html" with size=13 alt="Yeşilay" class="flex-shrink-0" %}
+        <span class="tc-pixel-font">YEŞİLAY</span>
+      </span>
 
       <div class="dropdown-menu" aria-labelledby="tournamentdrop">
 
@@ -68,19 +73,32 @@
 
     </div>
   {% else %}
-    <div class="nav-item">
+    <div class="nav-item d-flex align-items-center gap-2">
 
       {% if tournament %}
-        <a class="navbar-brand" href="{{ tournament.get_public_url  }}">
-          {% include "nav/logo.html" with width=33 height=33  alt=logo_alt %}
-          {{ tournament }}
+        <a class="navbar-brand d-inline-flex align-items-center gap-2 me-0" href="{{ tournament.get_public_url }}">
+          {% if on_local %}
+            {% include "nav/logo_local.html" with width=34 height=34 alt=logo_alt class="flex-shrink-0" %}
+          {% else %}
+            {% include "nav/logo.html" with width=34 height=34 alt=logo_alt class="flex-shrink-0" %}
+          {% endif %}
+          <span>{{ tournament }}</span>
         </a>
       {% else %}
-        <a class="navbar-brand" href="/">
-          {% include "nav/logo.html" with width=33 height=33 alt=logo_alt %}
-          Tabbycat
+        <a class="navbar-brand d-inline-flex align-items-center gap-2 me-0" href="/">
+          {% if on_local %}
+            {% include "nav/logo_local.html" with width=34 height=34 alt=logo_alt class="flex-shrink-0" %}
+          {% else %}
+            {% include "nav/logo.html" with width=34 height=34 alt=logo_alt class="flex-shrink-0" %}
+          {% endif %}
+          <span>Tabbycat</span>
         </a>
       {% endif %}
+
+      <span class="tc-brand-chip d-none d-sm-inline-flex" aria-label="Yeşilay">
+        {% include "nav/yesilay_crescent.html" with size=13 alt="Yeşilay" class="flex-shrink-0" %}
+        <span class="tc-pixel-font">YEŞİLAY</span>
+      </span>
 
     </div>
   {% endif %}
@@ -101,17 +119,40 @@
 
     </ul>
 
-    <ul class="navbar-nav navbar-my-lg-0">
+    <ul class="navbar-nav navbar-my-lg-0 align-items-lg-center gap-lg-2">
+      <li class="nav-item py-1 py-lg-0">
+        <button class="theme-toggle btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 px-2 py-1"
+                type="button"
+                data-theme-toggle
+                aria-label="{% trans 'Toggle theme' %}"
+                title="{% trans 'Toggle theme' %}">
+          <span class="theme-option" data-theme-option="light">
+            <i data-icon="sun" aria-hidden="true"></i>
+            <span class="visually-hidden">{% trans "Light theme" %}</span>
+          </span>
+          <span class="theme-option" data-theme-option="dark">
+            <i data-icon="moon" aria-hidden="true"></i>
+            <span class="visually-hidden">{% trans "Dark theme" %}</span>
+          </span>
+          <span class="theme-option" data-theme-option="auto">
+            <i data-icon="monitor" aria-hidden="true"></i>
+            <span class="visually-hidden">{% trans "System theme" %}</span>
+          </span>
+          <span class="d-lg-none ms-1">{% trans "Theme" %}</span>
+        </button>
+      </li>
       <li class="nav-item">
         {% if user.is_authenticated %}
           <form id="logout-form" action="{% url 'logout' %}" method="post">
             {% csrf_token %}
             <button type="submit" class="btn btn-link nav-link">
+              <i data-icon="log-out" aria-hidden="true"></i>
               {% trans "Log Out" %} ({{ user }})
             </button>
           </form>
         {% else %}
-          <a class="nav-link" href="{% url 'login' %}">
+          <a class="nav-link d-inline-flex align-items-center gap-1" href="{% url 'login' %}">
+            <i data-icon="log-in" aria-hidden="true"></i>
             {% trans "Login" %}
           </a>
         {% endif %}

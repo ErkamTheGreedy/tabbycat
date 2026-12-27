@@ -273,31 +273,31 @@ const resolveCellComponent = (cellData) => {
       </small>
       <div
         v-else
-        class="d-flex align-items-center"
+        class="d-flex flex-wrap align-items-center gap-2"
         role="group"
         :aria-label="gettext('Selected checkboxes')"
       >
         <span
-          class="me-2"
+          class="tc-pixel-badge tc-pixel-badge-emerald"
           aria-live="polite"
-        >{{ selected.size }} {{ gettext('selected') }} — {{ gettext('Space to toggle') }}</span>
+        ><span class="tc-mono">{{ selected.size }}</span> {{ gettext('selected') }} — {{ gettext('Space to toggle') }}</span>
         <button
           type="button"
-          class="btn btn-sm btn-primary me-2"
+          class="btn btn-sm btn-primary"
           @click="setSelected(true)"
         >
           {{ gettext('Check selected') }}
         </button>
         <button
           type="button"
-          class="btn btn-sm btn-primary me-2"
+          class="btn btn-sm btn-outline-primary"
           @click="setSelected(false)"
         >
           {{ gettext('Uncheck selected') }}
         </button>
         <button
           type="button"
-          class="btn btn-sm btn-light"
+          class="btn btn-sm btn-outline-secondary"
           @click="clear"
         >
           {{ gettext('Clear selection') }}
@@ -357,7 +357,10 @@ const resolveCellComponent = (cellData) => {
               :colspan="Math.max(1, headers.length)"
               class="text-muted"
             >
-              <span role="status">{{ itemCount }}</span>
+              <span
+                class="tc-mono small"
+                role="status"
+              >{{ itemCount }}</span>
             </td>
           </tr>
         </tfoot>
@@ -379,7 +382,7 @@ const resolveCellComponent = (cellData) => {
   outline: none;
 }
 .table :deep(td.checkbox-selected input[type="checkbox"]) {
-  outline: 3px auto #005fcc;
-  outline-offset: 3px;
+  outline: 2px solid var(--bs-primary, #00ae42);
+  outline-offset: -2px;
 }
 </style>

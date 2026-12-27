@@ -122,11 +122,11 @@ onBeforeUnmount(() => {
       </ul>
     </div>
 
-    <div class="card mb-3">
+    <div class="tc-hud-card tc-toolbar-dock card mb-3">
       <div class="card-body d-flex flex-wrap justify-content-between align-items-center py-3">
-        <div class="mb-2 mb-md-0">
-          <strong>{{ eventCountLabel(visibleEvents.length) }}</strong>
-          <span class="text-muted ms-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2 mb-md-0">
+          <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">{{ eventCountLabel(visibleEvents.length) }}</span>
+          <span class="text-muted tc-mono small">
             <svg-icon
               class="me-1"
               name="clock"
@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
           </span>
           <span
             v-if="dirty"
-            class="text-warning ms-2"
+            class="tc-pixel-badge tc-pixel-badge-amber tc-pixel-font"
           >{{ gettext('Unsaved changes.') }}</span>
         </div>
         <div
@@ -173,14 +173,14 @@ onBeforeUnmount(() => {
     <section
       v-for="day in displayDays"
       :key="day.date"
-      class="card schedule-day mb-3"
+      class="tc-hud-card card schedule-day mb-3"
     >
       <header class="card-header schedule-day-header d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center">
-          <span class="schedule-date-tile">{{ day.formatted.number }}</span>
+          <span class="schedule-date-tile tc-pixel-font">{{ day.formatted.number }}</span>
           <div>
             <strong class="d-block">{{ day.formatted.weekday }}</strong>
-            <small class="text-muted">{{ day.summary }}</small>
+            <small class="text-muted tc-mono">{{ day.summary }}</small>
           </div>
         </div>
         <button
@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
 
     <div
       v-if="displayDays.length === 0"
-      class="card text-center"
+      class="tc-hud-card card text-center"
     >
       <div class="card-body py-5">
         <svg-icon
@@ -253,6 +253,7 @@ onBeforeUnmount(() => {
 
 .schedule-day {
   overflow: hidden;
+  border-top: 2px solid #00ae42;
 }
 
 .schedule-day-header {
@@ -261,27 +262,35 @@ onBeforeUnmount(() => {
 }
 
 .schedule-date-tile {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   margin-right: 0.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: $border-radius;
-  color: var(--bs-info-text-emphasis);
-  background: var(--bs-info-bg-subtle);
-  font-size: 1.25rem;
+  color: #124734;
+  background: rgba(0, 174, 66, 0.14);
+  border: 1px solid rgba(0, 174, 66, 0.35);
+  font-size: 1.15rem;
   font-weight: $font-weight-bold;
+}
+
+[data-bs-theme="dark"] .schedule-date-tile {
+  color: #25dd6b;
+  background: rgba(0, 174, 66, 0.18);
+  border-color: rgba(37, 221, 107, 0.35);
 }
 
 .schedule-grid-header {
   padding: 0.6rem 0;
   color: var(--bs-secondary-color);
   background: var(--bs-tertiary-bg);
-  border-bottom: 1px solid var(--bs-border-color);
+  border-bottom: 1px solid rgba(2, 173, 179, 0.35);
   font-size: $font-size-sm;
   font-weight: $font-weight-bold;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .schedule-drag-column {
@@ -296,7 +305,7 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   margin: 0;
-  color: var(--bs-secondary-color);
+  color: #00ae42;
 }
 
 @include media-breakpoint-down(sm) {

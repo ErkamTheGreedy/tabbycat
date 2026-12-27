@@ -147,12 +147,12 @@ const onKeyboardReorder = event => {
       class="schedule-drag-column"
     />
 
-    <div class="schedule-event-fields row flex-grow-1 mx-0">
-      <div class="schedule-field form-group col-6 col-md-3 col-xl-2">
+    <div class="schedule-event-fields row flex-grow-1 mx-0 align-items-start">
+      <div class="schedule-field schedule-time-start form-group col-6 col-md-3 col-xl-2">
         <label :for="fieldId('start_time_control')">{{ gettext('Start') }}</label>
         <input
           :id="fieldId('start_time_control')"
-          class="form-control schedule-time-control"
+          class="form-control schedule-time-control tc-mono"
           :class="{ 'is-invalid': fieldErrors('start_time').length }"
           type="time"
           step="60"
@@ -166,11 +166,11 @@ const onKeyboardReorder = event => {
         <form-field-errors :errors="fieldErrors('start_time')" />
       </div>
 
-      <div class="schedule-field form-group col-6 col-md-3 col-xl-2">
+      <div class="schedule-field schedule-time-end form-group col-6 col-md-3 col-xl-2">
         <label :for="fieldId('end_time_control')">{{ gettext('End') }}</label>
         <input
           :id="fieldId('end_time_control')"
-          class="form-control schedule-time-control"
+          class="form-control schedule-time-control tc-mono"
           :class="{ 'is-invalid': fieldErrors('end_time').length }"
           type="time"
           step="60"
@@ -255,12 +255,14 @@ const onKeyboardReorder = event => {
         <form-field-errors :errors="fieldErrors('round')" />
       </div>
 
-      <div
-        class="schedule-duration col-12 col-md-3 col-xl-1 order-md-4 order-xl-6"
-        :class="{ 'text-danger': duration.invalid }"
-      >
-        <span class="d-xl-none fw-bold text-muted">{{ gettext('Duration') }}: </span>
-        {{ duration.label }}
+      <div class="schedule-duration col-12 col-md-3 col-xl-1 order-md-4 order-xl-6">
+        <span class="d-xl-none fw-bold text-muted me-1">{{ gettext('Duration') }}:</span>
+        <span
+          class="schedule-duration-pill tc-mono"
+          :class="{ 'schedule-duration-invalid': duration.invalid }"
+        >
+          {{ duration.label }}
+        </span>
       </div>
 
       <div
@@ -335,7 +337,7 @@ const onKeyboardReorder = event => {
 }
 
 .schedule-event-row:hover {
-  background: var(--bs-tertiary-bg);
+  background: rgba(0, 174, 66, 0.04);
 }
 
 .schedule-event-fields {
@@ -355,6 +357,14 @@ const onKeyboardReorder = event => {
   min-width: 0;
 }
 
+.schedule-time-start {
+  padding-right: 0.25rem;
+}
+
+.schedule-time-end {
+  padding-left: 0.25rem;
+}
+
 .schedule-title-hint {
   margin-top: 0.28rem;
   display: block;
@@ -372,7 +382,7 @@ const onKeyboardReorder = event => {
 }
 
 .schedule-time-control,
-.schedule-duration {
+.schedule-duration-pill {
   font-variant-numeric: tabular-nums;
 }
 
@@ -393,9 +403,15 @@ const onKeyboardReorder = event => {
 
 .schedule-drag-handle:hover,
 .schedule-drag-handle:focus {
-  color: var(--bs-primary-text-emphasis);
-  background: var(--bs-primary-bg-subtle);
+  color: #124734;
+  background: rgba(0, 174, 66, 0.14);
   outline: 0;
+}
+
+[data-bs-theme="dark"] .schedule-drag-handle:hover,
+[data-bs-theme="dark"] .schedule-drag-handle:focus {
+  color: #25dd6b;
+  background: rgba(0, 174, 66, 0.2);
 }
 
 .schedule-drag-handle :deep(.svg-icon) {
@@ -414,7 +430,7 @@ const onKeyboardReorder = event => {
   z-index: $z_2;
   height: 4px;
   border-radius: 2px;
-  background: var(--bs-success);
+  background: #00ae42;
   content: "";
 }
 
@@ -432,6 +448,18 @@ const onKeyboardReorder = event => {
   align-items: center;
   justify-content: flex-end;
   padding-right: 0.5rem;
+}
+
+.schedule-row-actions .btn-link:not(.text-danger) {
+  color: #124734;
+}
+
+.schedule-row-actions .btn-link:not(.text-danger):hover {
+  color: #00ae42;
+}
+
+[data-bs-theme="dark"] .schedule-row-actions .btn-link:not(.text-danger) {
+  color: #25dd6b;
 }
 
 .schedule-row-actions :deep(.svg-icon) {
@@ -453,8 +481,36 @@ const onKeyboardReorder = event => {
 }
 
 .schedule-duration {
-  color: var(--bs-secondary-color);
+  margin-bottom: 0.75rem;
   white-space: nowrap;
+}
+
+.schedule-duration-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #027980;
+  background: rgba(2, 173, 179, 0.14);
+  border: 1px solid rgba(2, 173, 179, 0.35);
+}
+
+[data-bs-theme="dark"] .schedule-duration-pill {
+  color: #5ee7ec;
+  background: rgba(2, 173, 179, 0.18);
+  border-color: rgba(2, 173, 179, 0.4);
+}
+
+.schedule-duration-invalid {
+  color: #e30041;
+  background: rgba(227, 0, 65, 0.12);
+  border-color: rgba(227, 0, 65, 0.35);
+}
+
+[data-bs-theme="dark"] .schedule-duration-invalid {
+  color: #ff6b93;
 }
 
 @include media-breakpoint-up(xl) {
@@ -464,7 +520,8 @@ const onKeyboardReorder = event => {
   }
 
   .schedule-duration {
-    padding-top: 0.55rem;
+    padding-top: 0.35rem;
+    margin-bottom: 0;
   }
 }
 

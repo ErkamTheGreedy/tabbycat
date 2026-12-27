@@ -1,5 +1,4 @@
-
-// Boostrap overrides/customisation (load before bootstrap)
+// Bootstrap overrides/customisation (load before bootstrap)
 @import 'components/custom';
 
 // Bootstrap (custom module selection)
@@ -27,6 +26,9 @@
 @import 'components/page-specific';
 @import 'components/diversity-highlights';
 @import 'components/allocation-highlights';
+
+// Yeşilay Neo-Hilal HUD utilities & components
+@import 'modules/yesilay-hud';
 
 // Dark mode overrides (must come last)
 @import 'modules/dark-mode';

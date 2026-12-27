@@ -1,96 +1,179 @@
 //------------------------------------------------------------------------------
-// Bootstrap overrides and custom variables
-// Note these take precedences over bootstrap as they are not set as default
+// Bootstrap overrides and custom variables — Yeşilay Neo-Hilal Design System
+// Note these take precedence over Bootstrap as they are not set as !default
 //------------------------------------------------------------------------------
 
 //------------------------------------------------------------------------------
-// Boostrap Type
+// Yeşilay Ecosystem Brand Tokens
 //------------------------------------------------------------------------------
 
-// Family
-$font-family-sans-serif:  "Inter-Regular", -apple-system,
+$yesilay-green:         #00ae42; // Official Pantone 354 C (Hilal & brand mark)
+$yesilay-green-btn:     #009e3c; // Accessible solid button emerald
+$yesilay-green-lip:     #026e37; // Tactile 3D HUD button bottom lip
+$yesilay-forest:        #124734; // Official Pantone 3435 C (Headings & authority)
+$yesilay-deep:          #0d3526; // Deep forest admin command rail
+$yesilay-mint-electric: #10e85e; // Genç Yeşilay & Münazara live electric mint
+$yesilay-mint-bright:   #25dd6b; // High-contrast dark-mode primary emerald
+$yesilay-mint-soft:     #edf7ef; // Daylight mint surface tint
+$yesilay-teal:          #02adb3; // Oyunla Yeşilay & Münazara cyber-teal
+$yesilay-teal-dark:     #0894a1; // Accessible info/button teal
+$yesilay-ocean:         #0f82b4; // Parliamentary ocean blue
+$yesilay-amber:         #e28e04; // YEDAM / TBM trophy amber
+$yesilay-amber-bright:  #f5b335; // High-visibility amber node
+$yesilay-rose:          #e30041; // TBM / Genç Yeşilay action crimson-rose
+$yesilay-rose-bright:   #f02e64; // Accent rose
+$yesilay-sage-border:   #d5e5dc; // Crisp sage hairline border
+$yesilay-ink:           #182b22; // Forest-charcoal primary text
+$yesilay-ink-muted:     #466153; // Readable muted sage-slate ink
+
+//------------------------------------------------------------------------------
+// Bootstrap Type
+//------------------------------------------------------------------------------
+
+// Family (keeps local Inter-Regular intact; pairs Plus Jakarta Sans, Silkscreen, JetBrains Mono)
+$font-family-sans-serif: "Plus Jakarta Sans", "Inter-Regular", -apple-system,
   blinkmacsystemfont, "Segoe UI", roboto,
   "Helvetica Neue", arial, sans-serif,
   "Apple Color Emoji", "Segoe UI Emoji",
   "Segoe UI Symbol" !default;
-$headings-font-family:    -apple-system, blinkmacsystemfont, "Helvetica Neue",
+$headings-font-family: "Plus Jakarta Sans", "Inter-Regular", -apple-system,
+  blinkmacsystemfont, "Helvetica Neue",
   arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, sfmono-regular,
+  menlo, monaco, consolas, "Liberation Mono", "Courier New", monospace !default;
+$font-family-pixel: "Silkscreen", "JetBrains Mono", monospace !default;
 
 // Sizing
-$font-size-base:          1rem; // Usually 16px;
-$line-height-base:        1.375; // Usually 1.5; this maps to 16px > 22px
-$headings-font-weight:    700;
-$h3-font-size: $font-size-base * 1.7; // Tweak for better mobile spacing
+$font-size-base:       1rem; // Usually 16px
+$line-height-base:     1.375; // Usually 1.5; maps 16px -> 22px
+$headings-font-weight: 700;
+$headings-color:       $yesilay-forest;
+$h3-font-size:         $font-size-base * 1.7; // Tweak for better mobile spacing
 
 //------------------------------------------------------------------------------
 // Bootstrap Color Overrides
 //------------------------------------------------------------------------------
 
-// Theme colors
-$purple:                  #663da0; // Primary
-$green:                   #00bf8a; // Success
-$blue:                    #17a2b8; // Info
-$orange:                  #fd681d; // Warning
-$red:                     #d1185e; // Danger
+// Theme aliases (retained for downstream SCSS partials; zero purple)
+$green:  $yesilay-green; // Success
+$blue:   $yesilay-teal-dark; // Info
+$orange: $yesilay-amber; // Warning
+$red:    $yesilay-rose; // Danger
 
-// Bootstrap defaults; just copied here so they can be referred to
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #868e96 !default;
-$gray-700: #495057 !default;
-$gray-800: #343a40 !default;
-$gray-900: #212529 !default;
+// Neutral sage-tinted grays
+$gray-100: #f4f8f5 !default;
+$gray-200: #e7f0ea !default;
+$gray-300: $yesilay-sage-border !default;
+$gray-400: #bfd3c7 !default;
+$gray-500: #8fa99b !default;
+$gray-600: #5c7066 !default;
+$gray-700: #3d5247 !default;
+$gray-800: #22382d !default;
+$gray-900: $yesilay-ink !default;
 
-// Semantic color variables (must be set before bootstrap imports derive from them)
-$primary:                 $purple;
-$secondary:               $gray-600;
-$success:                 $green;
-$info:                    $blue;
-$warning:                 $orange;
-$danger:                  $red;
+// Semantic color variables (set before Bootstrap imports derive from them)
+$primary:   $yesilay-green-btn;
+$secondary: $gray-600;
+$success:   $yesilay-green;
+$info:      $yesilay-teal-dark;
+$warning:   $yesilay-amber;
+$danger:    $yesilay-rose;
+$dark:      $yesilay-deep;
 
-// Key Colors
-$body-bg:                 #f8fafc;
-$body-color:              $gray-900; // Gray-900 equivalent; for body text
+// Key Light Mode Surfaces
+$body-bg:                   #f3f8f5;
+$body-color:                $yesilay-ink;
+$body-secondary-color:      $yesilay-ink-muted;
+$body-secondary-bg:         $yesilay-mint-soft;
+$body-tertiary-color:       #5c7568;
+$body-tertiary-bg:          #f6faf7;
+$body-emphasis-color:       $yesilay-forest;
+$border-color:              $yesilay-sage-border;
+$border-color-translucent:  rgba($yesilay-forest, 0.12);
+$code-color:                #0b6e4f;
+
+// Key Dark Mode Surfaces (Neo-Hilal Forest-Obsidian HUD; zero purple)
+$body-bg-dark:                  #0a1a14;
+$body-color-dark:               #e6f2eb;
+$body-secondary-color-dark:     #9dc2ae;
+$body-secondary-bg-dark:        #10261d;
+$body-tertiary-color-dark:      #7da692;
+$body-tertiary-bg-dark:         #153327;
+$body-emphasis-color-dark:      #f2fbf6;
+$border-color-dark:             #214b3a;
+$border-color-translucent-dark: rgba($yesilay-mint-electric, 0.16);
+$headings-color-dark:           #e9f7ef;
+$code-color-dark:               #2fe29b;
+$link-color-dark:               $yesilay-mint-bright;
+$link-hover-color-dark:         #6df59d;
+
+// Dark Mode Subtle Semantic Tokens
+$primary-text-emphasis-dark:   #6df59d;
+$primary-bg-subtle-dark:       #0e3322;
+$primary-border-subtle-dark:   #1f6b47;
+$success-text-emphasis-dark:   #70f79f;
+$success-bg-subtle-dark:       #0f3825;
+$success-border-subtle-dark:   #1f6e48;
+$info-text-emphasis-dark:      #66e6eb;
+$info-bg-subtle-dark:          #0a2f36;
+$info-border-subtle-dark:      #166a75;
+$warning-text-emphasis-dark:   #ffd07a;
+$warning-bg-subtle-dark:       #332509;
+$warning-border-subtle-dark:   #7d5710;
+$danger-text-emphasis-dark:    #ff80a0;
+$danger-bg-subtle-dark:        #38101c;
+$danger-border-subtle-dark:    #85223e;
 
 $theme-colors: (
-  primary: $purple,
-  secondary: $gray-600,
-  success: $green,
-  info: $blue,
-  warning: $orange,
-  danger: $red,
+  primary: $primary,
+  secondary: $secondary,
+  success: $success,
+  info: $info,
+  warning: $warning,
+  danger: $danger,
   light: $gray-400,
-  dark: $gray-800
+  dark: $dark
 );
 
 //------------------------------------------------------------------------------
 // Bootstrap Layout Details Overrides
 //------------------------------------------------------------------------------
 
-$border-radius:             0.25rem;
-$border-radius-lg:          0.3rem;
-$border-radius-sm:          0.2rem;
+$border-radius:    0.25rem;
+$border-radius-lg: 0.375rem;
+$border-radius-sm: 0.2rem;
 
-$input-btn-padding-y:       0.625rem;
-$input-btn-padding-y-sm:    0.3125rem;
+$card-bg:            #fff;
+$card-border-color:  $yesilay-sage-border;
+$card-border-radius: 0.375rem;
+$card-cap-bg:        #f7fbf8;
+$card-box-shadow:    0 6px 20px rgba($yesilay-forest, 0.05);
 
-$navbar-light-hover-color:  $purple;
+$table-border-color: $yesilay-sage-border;
 
-// Restore BS4 link behavior (BS5 defaults to underline + derives color from $blue)
-$link-color:                $purple;
-$link-decoration:           none;
-$link-hover-decoration:     underline;
+$input-bg:                 #fff;
+$input-border-color:       #bfd6c9;
+$input-focus-border-color: $yesilay-green;
 
-// Focus ring (BS5.3): tint focus highlight with the primary brand color
+$input-btn-padding-y:    0.625rem;
+$input-btn-padding-y-sm: 0.3125rem;
+
+$navbar-light-color:        $yesilay-ink-muted;
+$navbar-light-hover-color:  $yesilay-green-btn;
+$navbar-light-active-color: $yesilay-forest;
+
+// Restore BS4 link behavior with accessible Yeşilay emerald link contrast
+$link-color:            #007d30;
+$link-hover-color:      $yesilay-forest;
+$link-decoration:       none;
+$link-hover-decoration: underline;
+
+// Focus ring (BS5.3): tint focus highlight with Yeşilay emerald
 $focus-ring-width:           0.2rem;
 $focus-ring-opacity:         0.25;
-$focus-ring-color:           rgba($purple, $focus-ring-opacity);
+$focus-ring-color:           rgba($yesilay-green, $focus-ring-opacity);
 $focus-ring-blur:            0;
-$input-btn-focus-color:      rgba($purple, $focus-ring-opacity);
+$input-btn-focus-color:      rgba($yesilay-green, $focus-ring-opacity);
 $input-btn-focus-width:      $focus-ring-width;
 $input-btn-focus-box-shadow: 0 0 0 $input-btn-focus-width $input-btn-focus-color;
 
@@ -109,7 +192,7 @@ $navbar-padding-x:          1rem;
 $list-group-item-padding-y: 0.75rem;
 $list-group-item-padding-x: 1.25rem;
 
-// Cards (BS4: .75rem/.1.25rem, BS5: 1rem/1rem)
+// Cards (BS4: .75rem/1.25rem, BS5: 1rem/1rem)
 $card-spacer-y:             0.75rem;
 $card-spacer-x:             1.25rem;
 $card-cap-padding-y:        0.75rem;

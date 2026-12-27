@@ -6,6 +6,7 @@
   font-size: $font-size-sm;
   background: var(--bs-body-bg); // For when tables blow out on mobile
   margin-bottom: 0; // Handled by the container elements
+  font-variant-numeric: tabular-nums;
 
   th {
     border-top: 0;
@@ -42,10 +43,12 @@ thead,
 
   font-size: $font-size-base;
   line-height: $font-size-base;
-  background: var(--bs-body-bg); // Fixed header needs a background while scrolling
-  min-height: 40px; // Must accomodate vue-sort key without resizing
+  background: #f7fbf8; // Sticky header backdrop while scrolling
+  border-bottom: 2px solid $yesilay-green;
+  min-height: 40px; // Must accommodate vue-sort key without resizing
   position: sticky;
   inset-block-start: 0;
+  z-index: 2;
 }
 
 .vue-sortable {
@@ -86,7 +89,7 @@ thead,
     @extend .text-primary;
 
     cursor: pointer;
-    // By default; if not sorting is active; show sort-desc
+    // By default; if no sorting is active; show sort-desc
     .vue-sort-key [data-icon="chevrons-up"] {
       display: inline;
     }
@@ -131,7 +134,8 @@ thead,
   padding-bottom: 12px;
   font-family: $headings-font-family;
   text-transform: none;
-  font-weight: normal;
+  font-weight: 600;
+  color: $yesilay-forest;
 
   > div {
     padding-bottom: 2px; // Offset tooltip underline to maintain baseline
@@ -159,6 +163,7 @@ thead,
 
 // Icons in cells (may as well make them big to match text size)
 .table > tbody > tr > td {
+  transition: background-color 0.12s ease;
 
   i,
   .svg-icon {

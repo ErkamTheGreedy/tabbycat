@@ -31,7 +31,7 @@
 @each $color, $value in $theme-colors {
 
   .btn-outline-#{$color} {
-    --bs-btn-bg: rgba(255, 255, 255, 0.75);
+    --bs-btn-bg: rgba(255, 255, 255, 0.85);
   }
 }
 
@@ -59,15 +59,21 @@
   width: 100%;
 }
 
-// BS5 picks .btn-* text color via color-contrast(). For Tabbycat's lighter
-// theme colors that flips to black; BS4 always rendered white. Restore white.
+// Preserve crisp white labels on emerald success & cyber-teal info buttons
 .btn-success,
-.btn-warning,
 .btn-info {
   --bs-btn-color: #fff;
   --bs-btn-hover-color: #fff;
   --bs-btn-active-color: #fff;
   --bs-btn-disabled-color: #fff;
+}
+
+// High-contrast forest-charcoal ink on trophy amber warning buttons
+.btn-warning {
+  --bs-btn-color: #{$yesilay-ink};
+  --bs-btn-hover-color: #{$yesilay-ink};
+  --bs-btn-active-color: #{$yesilay-ink};
+  --bs-btn-disabled-color: #{$yesilay-ink};
 }
 
 // BS5 sets .list-group-item padding/border/color via CSS vars declared only on

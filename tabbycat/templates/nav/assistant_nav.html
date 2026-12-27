@@ -13,11 +13,11 @@
 </li>
 
 <li class="nav-item dropdown {% if participants_nav or institutions_nav or code_names_nav %}active{% endif %}">
-  <a class="nav-link dropdown-toggle" href="#" id="checkinsDrop"
+  <a class="nav-link dropdown-toggle" href="#" id="participantsDrop"
      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
     {% trans "Participants" %}
   </a>
-  <div class="dropdown-menu" aria-labelledby="checkinsDrop">
+  <div class="dropdown-menu" aria-labelledby="participantsDrop">
     <a class="dropdown-item {% if participants_nav %}active{% endif %}" href="{% tournamenturl 'participants-assistant-list' %}">
       {% trans "Participants List" %}
     </a>

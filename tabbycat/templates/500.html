@@ -1,31 +1,42 @@
 {% extends "base.html" %}
 
 {% block page-title %}Internal Server Error (500){% endblock %}
-{% block head-title %}
-  <h2><span class="emoji">🙀</span> Internal Server Error (500)</h2>
-{% endblock %}
-
+{% block header %}{% endblock %}
 {% block nav %}{% endblock %}
 
 {% block content %}
-
-  <div class="card">
-    <div class="card-body h4{% if sentry_trace_id %} pb-2 mb-0{% endif %}">
-      Something's gone really wrong which really shouldn't go wrong. Bother.
-      <a href="/">Go back to the homepage I guess?</a>
-    </div>
-    {% if sentry_trace_id %}
-      <div class="card-body pt-0">
-        Sentry trace ID: <code>{{ sentry_trace_id }}</code>.
-        Please include this ID when reporting this error.
+  <div class="row justify-content-center py-4 py-md-5">
+    <div class="col-12 col-md-9 col-lg-7">
+      <div class="tc-hud-card tc-hud-hero p-4 p-md-5">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <span class="tc-pixel-badge tc-pixel-badge-rose">ERR // 500</span>
+          {% include "nav/yesilay_crescent.html" with size=22 alt="Yeşilay" %}
+        </div>
+        <h1 class="h3 fw-bold mb-2">
+          <span class="emoji" aria-hidden="true">🙀</span>
+          Internal Server Error (500)
+        </h1>
+        <p class="text-muted mb-3">
+          Something's gone really wrong which really shouldn't go wrong. Bother.
+        </p>
+        {% if sentry_trace_id %}
+          <div class="p-3 mb-4 rounded-2 border bg-body-tertiary small tc-mono">
+            Sentry trace ID: <code>{{ sentry_trace_id }}</code>.
+            Please include this ID when reporting this error.
+          </div>
+        {% endif %}
+        <a href="/" class="btn btn-primary tc-btn-tactile d-inline-flex align-items-center gap-2">
+          <i data-icon="house" aria-hidden="true"></i>
+          Go back to the homepage I guess?
+        </a>
       </div>
-    {% endif %}
-  </div>
 
-  <div class="alert alert-warning mt-3" id="error-reporting" style="display: none;">
-      <strong>Tab Directors:</strong>
-      {% if sentry_trace_id %}An error report has been sent to the developers of Tabbycat.{% endif %}
-      If you encounter this error repeatedly, please let us know by posting in our <a href="https://www.facebook.com/groups/tabbycat.debate/">Facebook group</a> and people should try to help. Please explain what you were trying to do and include the URL of this page (<span id="page-url"></span>){% if sentry_trace_id %} and the Sentry trace ID shown above{% endif %} in your post.
+      <div class="alert alert-warning mt-3" id="error-reporting" style="display: none;">
+        <strong>Tab Directors:</strong>
+        {% if sentry_trace_id %}An error report has been sent to the developers of Tabbycat.{% endif %}
+        If you encounter this error repeatedly, please let us know by posting in our <a href="https://www.facebook.com/groups/tabbycat.debate/">Facebook group</a> and people should try to help. Please explain what you were trying to do and include the URL of this page (<span id="page-url"></span>){% if sentry_trace_id %} and the Sentry trace ID shown above{% endif %} in your post.
+      </div>
+    </div>
   </div>
 
   <script>
@@ -34,5 +45,4 @@
       document.getElementById("error-reporting").style.display = "block";
     }
   </script>
-
 {% endblock %}

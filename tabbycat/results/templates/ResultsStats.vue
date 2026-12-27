@@ -27,40 +27,78 @@ const statusWidths = computed(() => {
     confirmed: widthForType(props.statuses.confirmed, props.statuses),
   }
 })
+const checksTotal = computed(() => props.checks.checked + props.checks.missing)
+const statusesTotal = computed(() =>
+  props.statuses.none + props.statuses.postponed + props.statuses.draft + props.statuses.confirmed,
+)
 </script>
 
 <template>
-  <div class="card-deck">
-    <div class="card mb-3">
-      <div class="card-body text-center pb-1 row">
-        <div class="col">
-          <div class="progress">
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <div class="card tc-hud-card h-100">
+        <div class="card-body p-3 d-flex flex-column justify-content-between">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h6 class="tc-hud-section-title mb-0">
+              {{ gettext('Ballot Check-Ins') }}
+            </h6>
+            <span class="tc-pixel-badge tc-pixel-badge-teal">
+              <span class="tc-mono">{{ checks.checked }}/{{ checksTotal }}</span>
+            </span>
+          </div>
+
+          <div class="progress tc-stats-progress mb-2">
             <div
-              class="progress-bar bg-secondary"
+              class="progress-bar bg-success"
               role="progressbar"
               :style="{ width: checksWidths.checked }"
               data-bs-toggle="tooltip"
               :title="checks.checked + ' ' + gettext('Checked-In')"
             >
-              <svg-icon name="x" />&nbsp;&nbsp;{{ checks.checked }}
+              <span class="d-inline-flex align-items-center gap-1 tc-mono">
+                <svg-icon name="check" />{{ checks.checked }}
+              </span>
             </div>
             <div
-              class="progress-bar bg-dark"
+              class="progress-bar bg-secondary"
               role="progressbar"
               :style="{ width: checksWidths.missing }"
               data-bs-toggle="tooltip"
               :title="checks.missing + ' ' + gettext('Not Checked-In')"
             >
-              <svg-icon name="circle" />&nbsp;&nbsp;{{ checks.missing }}
+              <span class="d-inline-flex align-items-center gap-1 tc-mono">
+                <svg-icon name="circle" />{{ checks.missing }}
+              </span>
             </div>
           </div>
-          <h6 class="pt-3 text-center text-secondary">
-            {{ gettext('Ballot Check-Ins') }}
-          </h6>
-        </div>
 
-        <div class="col">
-          <div class="progress">
+          <div class="d-flex flex-wrap gap-3 small text-muted">
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="tc-stat-dot bg-success" />
+              {{ gettext('Checked-In') }}: <strong class="tc-mono text-body">{{ checks.checked }}</strong>
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="tc-stat-dot bg-secondary" />
+              {{ gettext('Not Checked-In') }}: <strong class="tc-mono text-body">{{ checks.missing }}</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card tc-hud-card h-100">
+        <div class="card-body p-3 d-flex flex-column justify-content-between">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h6 class="tc-hud-section-title mb-0">
+              {{ gettext('Ballot Statuses') }}
+            </h6>
+            <span class="tc-pixel-badge tc-pixel-badge-emerald">
+              <span class="tc-mono">{{ statuses.confirmed }}/{{ statusesTotal }}</span>
+            </span>
+          </div>
+
+          <div class="progress tc-stats-progress mb-2">
             <div
               class="progress-bar bg-danger"
               role="progressbar"
@@ -68,7 +106,9 @@ const statusWidths = computed(() => {
               data-bs-toggle="tooltip"
               :title="statuses.none + ' ' + gettext('Unknown')"
             >
-              <svg-icon name="x" />&nbsp;&nbsp;{{ statuses.none }}
+              <span class="d-inline-flex align-items-center gap-1 tc-mono">
+                <svg-icon name="x" />{{ statuses.none }}
+              </span>
             </div>
             <div
               class="progress-bar bg-warning"
@@ -77,7 +117,9 @@ const statusWidths = computed(() => {
               data-bs-toggle="tooltip"
               :title="statuses.postponed + ' ' + gettext('Postponed')"
             >
-              <svg-icon name="pause" />&nbsp;&nbsp;{{ statuses.postponed }}
+              <span class="d-inline-flex align-items-center gap-1 tc-mono">
+                <svg-icon name="pause" />{{ statuses.postponed }}
+              </span>
             </div>
             <div
               class="progress-bar bg-info"
@@ -86,7 +128,9 @@ const statusWidths = computed(() => {
               data-bs-toggle="tooltip"
               :title="statuses.draft + ' ' + gettext('Unconfirmed')"
             >
-              <svg-icon name="circle" />&nbsp;&nbsp;{{ statuses.draft }}
+              <span class="d-inline-flex align-items-center gap-1 tc-mono">
+                <svg-icon name="circle" />{{ statuses.draft }}
+              </span>
             </div>
             <div
               class="progress-bar bg-success"
@@ -95,14 +139,45 @@ const statusWidths = computed(() => {
               data-bs-toggle="tooltip"
               :title="statuses.confirmed + ' ' + gettext('Confirmed')"
             >
-              <svg-icon name="check" />&nbsp;&nbsp;{{ statuses.confirmed }}
+              <span class="d-inline-flex align-items-center gap-1 tc-mono">
+                <svg-icon name="check" />{{ statuses.confirmed }}
+              </span>
             </div>
           </div>
-          <h6 class="pt-3 text-center text-secondary">
-            {{ gettext('Ballot Statuses') }}
-          </h6>
+
+          <div class="d-flex flex-wrap gap-3 small text-muted">
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="tc-stat-dot bg-danger" />
+              {{ gettext('Unknown') }}: <strong class="tc-mono text-body">{{ statuses.none }}</strong>
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="tc-stat-dot bg-warning" />
+              {{ gettext('Postponed') }}: <strong class="tc-mono text-body">{{ statuses.postponed }}</strong>
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="tc-stat-dot bg-info" />
+              {{ gettext('Unconfirmed') }}: <strong class="tc-mono text-body">{{ statuses.draft }}</strong>
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="tc-stat-dot bg-success" />
+              {{ gettext('Confirmed') }}: <strong class="tc-mono text-body">{{ statuses.confirmed }}</strong>
+            </span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.tc-stats-progress {
+  height: 1.5rem;
+}
+
+.tc-stat-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1px;
+  display: inline-block;
+}
+</style>

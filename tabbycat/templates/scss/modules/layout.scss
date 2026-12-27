@@ -7,7 +7,9 @@
   .card,
   .list-group,
   .form-control,
-  .form-select {
+  .form-select,
+  .modal-content,
+  .dropdown-menu {
     --bs-body-bg: #{$white};
   }
 }

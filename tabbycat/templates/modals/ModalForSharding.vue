@@ -25,14 +25,8 @@ const splitOptions = [
 ]
 const mixOptions = ['Top-to-Bottom', 'Interleaved']
 const sortOptions = ['Bracket', 'Importance']
-const explanationText = `This helps allow this page to be edited across several computers as it
-    guarantees that changes made in one shard wont affect the others. However, you need to
-    ensure that each computer uses identical split/mix/sort settings and selects a different
-    shard from the others`
-const splitExplanation = `Top-to-Bottom mixing will sort the draw so the first shard contains the
-    top-most brackets, priority, or liveness while the last shard contains the bottom-most
-    brackets, priority, or liveness. In contrast, Interleave will distribute an even mix of each
-    characteristic amongst each shard`
+const explanationText = 'Use identical split, mix, and sort settings across computers, then open a different shard on each.'
+const splitExplanation = 'Top-to-Bottom groups top/bottom brackets together; Interleaved distributes an even mix across shards.'
 
 const index = computed(() => sharding.value.index)
 const split = computed(() => sharding.value.split)
@@ -85,101 +79,139 @@ const id = 'confirmShardModal'
     class="modal fade"
     tabindex="-1"
     role="dialog"
+    aria-labelledby="confirmShardModalLabel"
     aria-hidden="true"
   >
-    <div class="modal-dialog modal-lg">
-      @@
-      <div class="modal-content">
-        <div class="modal-body text-center p-4">
-          <p class="lead">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content tc-hud-card overflow-hidden">
+        <div class="modal-header align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <span class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font">
+              {{ gettext('SHARD') }}
+            </span>
+            <h5
+              id="confirmShardModalLabel"
+              class="modal-title mb-0"
+            >
+              {{ gettext('Workspace Sharding') }}
+            </h5>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            :aria-label="gettext('Close')"
+          />
+        </div>
+
+        <div class="modal-body p-4">
+          <p
+            v-if="introText"
+            class="mb-2"
+          >
             {{ introText }}
           </p>
-          <p>{{ gettext(explanationText) }}</p>
-          <p>{{ gettext(splitExplanation) }}</p>
+          <p class="small text-muted mb-3">
+            {{ gettext(explanationText) }} {{ gettext(splitExplanation) }}
+          </p>
 
-          <div
-            class="btn-group mb-4 btn-group-toggle"
-            role="group"
-          >
-            <button
-              disabled
-              class="btn btn-outline-secondary"
-            >
-              {{ gettext('Shard Mix') }}
-            </button>
-            <button
-              v-for="option in mixOptions"
-              type="button"
-              :class="['btn btn-outline-primary', mix === option ? 'active': '']"
-              @click="setState('mix', option)"
-            >
-              {{ gettext(option) }}
-            </button>
+          <div class="tc-hud-card p-3 mb-3">
+            <div class="row align-items-center g-2 pb-3 mb-3 border-bottom">
+              <div class="col-sm-3">
+                <span class="tc-hud-section-title mb-0">
+                  {{ gettext('Shard Mix') }}
+                </span>
+              </div>
+              <div class="col-sm-9">
+                <div
+                  class="d-flex flex-wrap gap-2"
+                  role="group"
+                  :aria-label="gettext('Shard Mix')"
+                >
+                  <button
+                    v-for="option in mixOptions"
+                    type="button"
+                    :class="['btn btn-sm', mix === option ? 'btn-primary' : 'btn-outline-primary']"
+                    @click="setState('mix', option)"
+                  >
+                    {{ gettext(option) }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-center g-2 pb-3 mb-3 border-bottom">
+              <div class="col-sm-3">
+                <span class="tc-hud-section-title mb-0">
+                  {{ gettext('Shard Split') }}
+                </span>
+              </div>
+              <div class="col-sm-9">
+                <div
+                  class="d-flex flex-wrap gap-2"
+                  role="group"
+                  :aria-label="gettext('Shard Split')"
+                >
+                  <button
+                    v-for="option in splitOptions"
+                    type="button"
+                    :class="['btn btn-sm tc-mono', split === option.value ? 'btn-primary' : 'btn-outline-primary']"
+                    @click="setState('split', option.value)"
+                  >
+                    {{ gettext('In ' + option.label) }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row align-items-center g-2">
+              <div class="col-sm-3">
+                <span class="tc-hud-section-title mb-0">
+                  {{ gettext('Shard Sort') }}
+                </span>
+              </div>
+              <div class="col-sm-9">
+                <div
+                  class="d-flex flex-wrap gap-2"
+                  role="group"
+                  :aria-label="gettext('Shard Sort')"
+                >
+                  <button
+                    v-for="option in sortOptions"
+                    type="button"
+                    :class="['btn btn-sm', sort === option ? 'btn-primary' : 'btn-outline-primary']"
+                    @click="setState('sort', option)"
+                  >
+                    {{ gettext('By ' + option) }}
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div
-            class="btn-group mb-4 btn-group-toggle"
-            role="group"
-          >
-            <button
-              disabled
-              class="btn btn-outline-secondary"
-            >
-              {{ gettext('Shard Split') }}
-            </button>
-            <button
-              v-for="option in splitOptions"
-              type="button"
-              :class="['btn btn-outline-primary', split === option.value ? 'active': '']"
-              @click="setState('split', option.value)"
-            >
-              {{ gettext('In ' + option.label) }}
-            </button>
-          </div>
-
-          <div
-            class="btn-group mb-4 btn-group-toggle"
-            role="group"
-          >
-            <button
-              disabled
-              class="btn btn-outline-secondary"
-            >
-              {{ gettext('Shard Sort') }}
-            </button>
-            <button
-              v-for="option in sortOptions"
-              type="button"
-              :class="['btn btn-outline-primary', sort === option ? 'active': '']"
-              @click="setState('sort', option)"
-            >
-              {{ gettext('By ' + option) }}
-            </button>
-          </div>
-
-          <div
-            class="btn-group d-block"
-            role="group"
-          >
-            <button
-              v-if="!split || !sort || !mix"
-              disabled
-              class="btn btn-secondary disabled"
-            >
-              {{ gettext('Select a count, sort, and mix to open a shard') }}
-            </button>
-            <button
-              v-for="(shard, shardIndex) in shardOptions"
-              v-else
-              type="button"
-              :class="['btn btn-success', index === shardIndex ? 'active': '']"
-              @click="openShard(shard, shardIndex)"
-            >
-              {{ gettext('Open') + ' ' + gettext(split) + ' ' + shard }}
-            </button>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span
+                v-if="!split || !sort || !mix"
+                class="small text-muted"
+              >
+                {{ gettext('Select a count, sort, and mix to open a shard') }}
+              </span>
+              <template v-else>
+                <button
+                  v-for="(shard, shardIndex) in shardOptions"
+                  type="button"
+                  :class="['btn btn-sm tc-mono', index === shardIndex ? 'btn-success active' : 'btn-outline-success']"
+                  @click="openShard(shard, shardIndex)"
+                >
+                  {{ gettext('Open') + ' ' + gettext(split) + ' ' + shard }}
+                </button>
+              </template>
+            </div>
             <button
               v-if="index !== null"
-              class="btn btn-danger"
+              type="button"
+              class="btn btn-sm btn-danger"
               @click="closeShard()"
             >
               {{ gettext('Close Shard') }}

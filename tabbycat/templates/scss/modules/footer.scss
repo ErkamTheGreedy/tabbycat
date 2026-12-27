@@ -10,47 +10,27 @@ html {
 }
 
 body {
-  margin-bottom: $footer-height;
+  margin-bottom: $footer-height + 24px;
 }
 
 .footer {
   position: absolute;
   bottom: 0;
   width: 100%;
-  height: $footer-height;
+  min-height: $footer-height;
+  background-color: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid $yesilay-sage-border;
 
   a,
   .theme-toggle {
-    border-bottom: 1px solid $secondary;
-    color: $dark;
-  }
-}
+    border-bottom: 1px solid $yesilay-sage-border;
+    color: $yesilay-forest;
+    transition: color 0.12s ease, border-bottom-color 0.12s ease;
 
-//------------------------------------------------------------------------------
-// Responsive tweaks
-//------------------------------------------------------------------------------
-
-// Applies just to phones
-@include media-breakpoint-up(xs) {
-
-  .footer {
-    height: $footer-height * 0.9;
-  }
-}
-
-// Applies just to tablets
-@include media-breakpoint-up(sm) {
-
-  .footer {
-    height: $footer-height * 0.95;
-  }
-}
-
-// Applies just to laptops/desktops
-@include media-breakpoint-up(lg) {
-
-  .footer {
-    height: $footer-height;
+    &:hover {
+      color: $yesilay-green-btn;
+      border-bottom-color: $yesilay-green-btn;
+    }
   }
 }
 

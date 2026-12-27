@@ -2,12 +2,15 @@
 {% load i18n debate_tags static %}
 
 {% block page-title %}{% trans "Dashboard" %}{% endblock %}
-{% block head-title %}<span class="emoji">⏰</span> {% trans "Overview" %}{% endblock %}
+{% block head-title %}{% trans "Overview" %}{% endblock %}
 
 {% block sub-title %}
-  {% blocktrans trimmed with round=round.name status=round.get_draw_status_display.lower %}
-    current round: {{ round }}, status: {{ status }}
-  {% endblocktrans %}
+  <span class="d-inline-flex flex-wrap align-items-center gap-2 ms-md-2 mt-1 mt-md-0">
+    <span class="tc-pixel-badge tc-pixel-badge-forest tc-pixel-font">{{ round.name }}</span>
+    <span class="tc-pixel-badge {% if round.draw_status == round.Status.RELEASED %}tc-pixel-badge-emerald{% elif round.draw_status == round.Status.DRAFT %}tc-pixel-badge-amber{% else %}tc-pixel-badge-teal{% endif %} tc-pixel-font">
+      {{ round.get_draw_status_display }}
+    </span>
+  </span>
 {% endblock %}
 
 {% block page-alerts %}
@@ -23,6 +26,8 @@
                                    :initial-ballots="initialBallots"
                                    :initial-graph-data="initialGraphData"
                                    :total-debates="totalDebates"
+                                   :round-name="roundName"
+                                   :round-status="roundStatus"
                                    :permissions="permissions">
     </tournament-overview-container>
   </div>
@@ -34,6 +39,8 @@
     window.vueData = {
       tournamentSlug: '{{ tournament_slug }}',
       totalDebates: {{ total_debates }},
+      roundName: '{{ round.name|escapejs }}',
+      roundStatus: '{{ round.get_draw_status_display|escapejs }}',
       initialActions: {{ initialActions|safe }},
       initialBallots: {{ initialBallots|safe }},
       initialGraphData: {{ initial_graph_data|safe }},

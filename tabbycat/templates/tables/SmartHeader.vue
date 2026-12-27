@@ -28,6 +28,8 @@ const headerLabel = (header) => {
     :class="['vue-sortable', 'sort-' + header.key]"
     :title="header.tooltip"
     :data-bs-toggle="header.tooltip ? 'tooltip' : null"
+    :data-bs-original-title="header.tooltip || null"
+    :data-original-title="header.tooltip || null"
     :aria-sort="ariaSort(header.key)"
   >
     <button

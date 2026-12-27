@@ -3,15 +3,18 @@
 //------------------------------------------------------------------------------
 
 .navbar-light {
-  background: var(--bs-body-bg);
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid $navbar-light-border;
-  border-top: 1px solid $navbar-light-border;
+  border-top: 2px solid $yesilay-green;
 
   .navbar-brand {
     font-size: 1rem;
+    font-weight: 700;
+    color: $yesilay-forest;
 
     &:hover {
       cursor: pointer; // Drop-down links seem to clash with the nav-brand?
+      color: $yesilay-green-btn;
     }
 
     img {
@@ -32,11 +35,13 @@
 
   &:hover {
     color: $primary; // Keep consistent with top level
+    background-color: $yesilay-mint-soft;
   }
   // Override standard dropdown highlights
   &.active,
   &:focus {
     color: $navbar-light-active-color;
+    background-color: $yesilay-mint-soft;
   }
 }
 
@@ -52,10 +57,10 @@
 }
 
 //------------------------------------------------------------------------------
-// Admin Sidebar Customisation
+// Admin Sidebar Customisation (Deep Forest Command Rail)
 //------------------------------------------------------------------------------
 
-// Used to take the full height appearnce
+// Used to take the full height appearance
 .fake-sidebar {
   height: 100vh;
   position: fixed;
@@ -68,6 +73,7 @@
     height: 100%;
     z-index: 0;
     border-radius: 0;
+    border-right: 1px solid rgba($yesilay-mint-electric, 0.16);
   }
 }
 
@@ -76,24 +82,27 @@
   border-radius: 0;
   border-left: 0;
   border-right: 0;
-  border-color: darken($sidebar-bg, 5%);
+  border-color: #164633;
   padding: 0;
 
   a,
   form > button {
     color: $sidebar-muted-text;
     display: block;
+    transition: color 0.12s ease, background-color 0.12s ease;
 
     &:hover {
-      color: lighten($primary, 15%);
+      color: $yesilay-mint-electric;
+      background: rgba($yesilay-mint-electric, 0.08);
       text-decoration: none;
     }
 
     &.active,
     &[aria-expanded="true"] {
-      background: darken($sidebar-bg, 5%);
-      border-color: darken($sidebar-bg, 10%);
-      color: lighten($sidebar-muted-text, 20%);
+      background: $yesilay-forest;
+      border-color: #1b5a42;
+      color: #fff;
+      box-shadow: inset 3px 0 0 $yesilay-mint-electric;
     }
 
     &[aria-expanded="true"] [data-icon="chevron-down"] {
@@ -111,7 +120,7 @@
 .admin-sidebar .list-group-item > .collapsing {
 
   .list-group-item {
-    background: darken($sidebar-bg, 5%);
+    background: #09271b;
     border: 0;
 
     .svg-icon {
@@ -148,7 +157,7 @@
 }
 
 //------------------------------------------------------------------------------
-// Circle Icons
+// Round Workflow HUD Nodes (Lucide SVG circle icons)
 //------------------------------------------------------------------------------
 
 .circle-icon {
@@ -156,26 +165,28 @@
   @extend .d-md-inline;
 
   z-index: 99; // Float above progress line
+  stroke-width: 2.25;
 }
 
 .circle-done {
-  stroke: lighten($success, 20%);
-  fill: $success;
+  stroke: #6df59d;
+  fill: $yesilay-green;
 }
 
 .circle-todo {
-  stroke: lighten($warning, 20%);
-  fill: $warning;
+  stroke: #ffe099;
+  fill: $yesilay-amber-bright;
 }
 
 .circle-current {
-  stroke: lighten($info, 20%);
-  fill: $info;
+  stroke: #c4ffd7;
+  fill: $yesilay-mint-electric;
+  filter: drop-shadow(0 0 4px rgba($yesilay-mint-electric, 0.7));
 }
 
 .circle-later {
-  stroke: lighten($secondary, 20%);
-  fill: $secondary;
+  stroke: #7f9e8f;
+  fill: #355446;
 }
 
 //------------------------------------------------------------------------------
@@ -245,7 +256,7 @@
   .admin-sidebar .list-group-item > .collapse .list-group-item,
   .admin-sidebar .list-group-item > .collapsing .list-group-item {
     font-size: 11px;
-    padding-top: 0.5rem 0.25rem;
+    padding: 0.5rem 0.25rem;
 
     .svg-icon {
       width: 16px;

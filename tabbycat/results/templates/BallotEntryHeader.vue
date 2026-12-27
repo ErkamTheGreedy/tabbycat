@@ -109,34 +109,36 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="card">
+  <div class="card tc-hud-card">
     <div class="list-group list-group-flush">
-      <div class="list-group-item pt-4">
-        <h4 class="card-title mt-0 mb-2 d-inline-block">
+      <div class="list-group-item py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h4 class="card-title tc-hud-section-title my-0">
           <span v-if="isNew">New Ballot Set</span>
           <span v-if="!isNew">Edit Ballot Set</span>
         </h4>
-        <div class="badge text-bg-secondary float-end ms-2 mt-1">
-          {{ debate }}
-        </div>
-        <div class="badge text-bg-secondary float-end ms-2 mt-1">
-          {{ round }}
-        </div>
-        <div class="badge text-bg-secondary float-end ms-2 mt-1">
-          {{ venue }}
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="tc-pixel-badge tc-pixel-badge-forest">
+            {{ venue }}
+          </span>
+          <span class="tc-pixel-badge tc-pixel-badge-emerald">
+            {{ round }}
+          </span>
+          <span class="tc-pixel-badge tc-pixel-badge-teal">
+            {{ debate }}
+          </span>
         </div>
       </div>
       <!-- TODO: Side choosing -->
 
       <div
         v-if="motionSelectionEnabled"
-        class="list-group-item pb-3 pt-3"
+        class="list-group-item py-3"
       >
-        <div class="form-group">
-          <label>Selected Motion</label>
+        <div>
+          <label class="form-label small fw-semibold mb-1">Selected Motion</label>
           <select
             v-model="selectedMotion"
-            class="required form-select form-control"
+            class="required form-select"
             :disabled="!isNew && !isAdmin"
             tabindex="1"
             @change="setSelected()"
@@ -159,9 +161,9 @@ onMounted(() => {
 
       <div
         v-if="isAdmin && motionVetoesEnabled && !motionSelectionEnabled"
-        class="list-group-item pb-3 pt-3 list-group-item-warning"
+        class="list-group-item py-3 list-group-item-warning"
       >
-        <div class="form-group">
+        <div class="small">
           The "motion vetoes" preference is enabled, but the "motion selection" preference is not.
           If running an Australs-stype tournament you probably want both enabled. Motion
           selection can be enabled in the "Data Entry" section of your tournament's configuration.
@@ -170,17 +172,17 @@ onMounted(() => {
 
       <div
         v-if="motionVetoesEnabled"
-        class="list-group-item pb-3 pt-3"
+        class="list-group-item py-3"
       >
-        <div class="row">
+        <div class="row g-3">
           <div
             v-for="(teamVeto, team, index) in motionVetoes"
-            class="form-group col-lg-6"
+            class="col-lg-6"
           >
-            <label>{{ team }}'s Veto</label>
+            <label class="form-label small fw-semibold mb-1">{{ team }}'s Veto</label>
             <select
               v-model="motionVetoes[team]['value']"
-              class="required form-select form-control"
+              class="required form-select"
               :disabled="!isNew && !isAdmin"
               :tabindex="index + 1"
               @change="setVetoed(team)"
@@ -202,14 +204,11 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="list-group-item pb-3 pt-3">
-        <div
-          v-if="!showDuplicates"
-          class="form-group"
-        >
+      <div class="list-group-item py-3">
+        <div v-if="!showDuplicates">
           <select
             v-model="ironStatus"
-            class="required form-select form-control"
+            class="required form-select"
             :disabled="!isNew && !isAdmin"
             :tabindex="4"
             @change="setIron()"
@@ -224,7 +223,7 @@ onMounted(() => {
         </div>
         <div
           v-if="showDuplicates"
-          class="alert alert-info mb-0"
+          class="alert alert-info small mb-0"
         >
           Speeches marked as 'duplicates' are hidden from the speaker tab and often need to be
           tracked in order to determine break eligibility. If a speaker is 'iron-personing' you would

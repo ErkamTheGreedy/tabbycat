@@ -116,61 +116,67 @@ onMounted(() => {
 
     <div
       v-for="sheet in ballotSheets"
-      class="card mt-3"
+      class="card tc-hud-card mt-3"
     >
       <div class="list-group list-group-flush">
-        <div class="list-group-item pt-4">
+        <div class="list-group-item py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
           <h4
-            class="card-title float-start mt-0 mb-2"
+            class="card-title tc-hud-section-title my-0"
             v-html="sheet.title"
           />
-          <div
+          <span
             v-if="sheet.subtitle !== ''"
-            class="badge text-bg-secondary float-end ms-2 mt-1"
+            class="tc-pixel-badge tc-pixel-badge-teal tc-pixel-font"
           >
-            <p class="mb-0">
-              {{ sheet.subtitle }}
-            </p>
-          </div>
+            {{ sheet.subtitle }}
+          </span>
         </div>
 
-        <div class="list-group-item scoresheet px-md-3 py-md-2 p-0">
-          <div class="card-deck px-md-2 p-0">
-            <ballot-entry-scoresheet
-              v-for="team in sheet.teams.slice(0,2)"
+        <div class="list-group-item scoresheet p-3">
+          <div class="row row-cols-1 row-cols-lg-2 g-3">
+            <div
+              v-for="team in sheet.teams.slice(0, 2)"
               :key="team.id"
-              :team-scores="teamScores"
-              :team="team"
-              :teams-count="sheet.teams.length"
-              :has-iron="hasIron"
-              :is-new="isNew"
-              :is-admin="isAdmin"
-              :blind-entry="blindEntry"
-              :blind-reveal="blindReveal"
-              :show-duplicates="showDuplicates"
-              @update-speaker-score="setSpeakerScore"
-              @blind-validation-fail="blindValidationFail"
-            />
+              class="col"
+            >
+              <ballot-entry-scoresheet
+                :team-scores="teamScores"
+                :team="team"
+                :teams-count="sheet.teams.length"
+                :has-iron="hasIron"
+                :is-new="isNew"
+                :is-admin="isAdmin"
+                :blind-entry="blindEntry"
+                :blind-reveal="blindReveal"
+                :show-duplicates="showDuplicates"
+                @update-speaker-score="setSpeakerScore"
+                @blind-validation-fail="blindValidationFail"
+              />
+            </div>
           </div>
           <div
             v-if="sheet.teams.length > 2"
-            class="card-deck px-md-2 p-0"
+            class="row row-cols-1 row-cols-lg-2 g-3 mt-0"
           >
-            <ballot-entry-scoresheet
+            <div
               v-for="team in sheet.teams.slice(2)"
               :key="team.id"
-              :team-scores="teamScores"
-              :team="team"
-              :teams-count="sheet.teams.length"
-              :has-iron="hasIron"
-              :is-new="isNew"
-              :is-admin="isAdmin"
-              :blind-entry="blindEntry"
-              :blind-reveal="blindReveal"
-              :show-duplicates="showDuplicates"
-              @update-speaker-score="setSpeakerScore"
-              @blind-validation-fail="blindValidationFail"
-            />
+              class="col"
+            >
+              <ballot-entry-scoresheet
+                :team-scores="teamScores"
+                :team="team"
+                :teams-count="sheet.teams.length"
+                :has-iron="hasIron"
+                :is-new="isNew"
+                :is-admin="isAdmin"
+                :blind-entry="blindEntry"
+                :blind-reveal="blindReveal"
+                :show-duplicates="showDuplicates"
+                @update-speaker-score="setSpeakerScore"
+                @blind-validation-fail="blindValidationFail"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -1,21 +1,24 @@
 //------------------------------------------------------------------------------
-// Dark Mode Overrides
-// BS5.3 handles most components via data-bs-theme="dark".
-// These overrides cover Tabbycat-specific colors that BS5 doesn't know about.
+// Dark Mode Overrides — Zero-Purple Neo-Hilal Forest-Obsidian HUD
+// BS5.3 handles base tokens via custom.scss $*-dark overrides.
+// These overrides ensure zero purple and full HUD harmony.
 //------------------------------------------------------------------------------
 
 [data-bs-theme="dark"] {
 
   //----------------------------------------------------------------------------
-  // Softer accent colors for dark backgrounds (lightly lifted + desaturated)
+  // Neo-Hilal high-contrast accent tokens for Forest-Obsidian surfaces
   //----------------------------------------------------------------------------
 
-  $dm-primary: desaturate(lighten($purple, 21%), 10%);
-  $dm-success: desaturate(lighten($green, 6%), 45%);
-  $dm-info: desaturate(lighten($blue, 10%), 15%);
-  $dm-warning: desaturate(lighten($orange, 8%), 15%);
-  $dm-danger: desaturate(lighten($red, 10%), 10%);
-  $dm-link-hover: lighten($dm-primary, 8%);
+  $dm-primary: $yesilay-mint-bright; // #25dd6b electric emerald
+  $dm-success: $yesilay-mint-electric; // #10e85e electric mint
+  $dm-info: #1fd1d8; // Cyber-teal distinct from emerald
+  $dm-warning: #ffc267; // Trophy gold
+  $dm-danger: #ff4d79; // Action crimson-rose
+  $dm-link-hover: #74f5a3;
+  $dm-surface: #10261d;
+  $dm-surface-elevated: #153327;
+  $dm-border: #214b3a;
 
   --bs-primary: #{$dm-primary};
   --bs-primary-rgb: #{red($dm-primary)}, #{green($dm-primary)}, #{blue($dm-primary)};
@@ -31,6 +34,20 @@
   --bs-link-color-rgb: #{red($dm-primary)}, #{green($dm-primary)}, #{blue($dm-primary)};
   --bs-link-hover-color: #{$dm-link-hover};
   --bs-link-hover-color-rgb: #{red($dm-link-hover)}, #{green($dm-link-hover)}, #{blue($dm-link-hover)};
+  --bs-headings-color: #e9f7ef;
+  --bs-card-bg: #{$dm-surface};
+  --bs-card-cap-bg: #{$dm-surface-elevated};
+  --bs-card-border-color: #{$dm-border};
+  --tc-hud-surface: #{$dm-surface};
+  --tc-hud-surface-alt: #{$dm-surface-elevated};
+  --tc-hud-border: #{$dm-border};
+  --tc-hud-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --tc-hud-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --tc-hud-lip-primary: #096e2f;
+  --tc-hud-lip-teal: #0b6e74;
+  --tc-hud-lip-amber: #9e6b12;
+  --tc-hud-lip-rose: #991a3d;
+  --tc-hud-lip-forest: #06140f;
   @each $name, $dm in (primary: $dm-primary, success: $dm-success, info: $dm-info, warning: $dm-warning, danger: $dm-danger) {
     $hover: darken($dm, 6%);
     $active: darken($dm, 12%);
@@ -68,10 +85,117 @@
     }
 
     .alert-#{$name} {
-      --bs-alert-bg: #{rgba($dm, 0.15)};
-      --bs-alert-color: #{lighten($dm, 15%)};
-      --bs-alert-border-color: #{rgba($dm, 0.3)};
+      --bs-alert-bg: #{rgba($dm, 0.14)};
+      --bs-alert-color: #{lighten($dm, 16%)};
+      --bs-alert-border-color: #{rgba($dm, 0.32)};
     }
+  }
+
+  //----------------------------------------------------------------------------
+  // Headings & Typography
+  //----------------------------------------------------------------------------
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .text-heading {
+    color: #e9f7ef;
+  }
+
+  //----------------------------------------------------------------------------
+  // Official Yeşilay Emblem & Neo-Hilal HUD Components
+  //----------------------------------------------------------------------------
+
+  .tc-yesilay-crescent {
+    fill: $yesilay-green !important; // Always Yeşilay green on dark backgrounds
+  }
+
+  .tc-yesilay-wordmark {
+    fill: #fff;
+  }
+
+  .tc-hud-card {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+  }
+
+  a.tc-hud-card:hover,
+  button.tc-hud-card:hover,
+  .tc-hud-card-interactive:hover {
+    border-color: rgba($dm-success, 0.55);
+  }
+
+  .tc-hud-hero {
+    background: linear-gradient(135deg, $dm-surface 0%, $dm-surface-elevated 100%);
+    border-color: $dm-border;
+    border-top-color: $dm-success;
+
+    &::after {
+      background-image: radial-gradient(rgba(16, 232, 94, 0.16) 1.25px, transparent 1.25px);
+    }
+  }
+
+  .tc-hud-section-title {
+    color: #a9d9be;
+
+    &::before {
+      background-color: $dm-success;
+      box-shadow: 0 0 8px rgba($dm-success, 0.55);
+    }
+  }
+
+  .tc-toolbar-dock {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+
+  .tc-brand-chip {
+    background-color: $dm-surface-elevated;
+    border-color: $dm-border;
+    color: #d6f3e2;
+  }
+
+  .tc-live-dot {
+    background-color: $dm-success;
+    box-shadow: 0 0 8px rgba($dm-success, 0.65);
+  }
+
+  .tc-pixel-badge {
+    background-color: $dm-surface-elevated;
+    color: #d6f3e2;
+  }
+
+  .tc-pixel-badge-emerald {
+    background-color: rgba($dm-success, 0.2);
+    color: #82ffad;
+  }
+
+  .tc-pixel-badge-teal {
+    background-color: rgba($dm-info, 0.2);
+    color: #7aeef2;
+  }
+
+  .tc-pixel-badge-amber {
+    background-color: rgba($dm-warning, 0.2);
+    color: #ffd591;
+  }
+
+  .tc-pixel-badge-rose {
+    background-color: rgba($dm-danger, 0.22);
+    color: #ff94af;
+  }
+
+  .tc-pixel-badge-forest {
+    background-color: #1c4736;
+    color: #e9f7ef;
   }
 
   //----------------------------------------------------------------------------
@@ -82,13 +206,14 @@
     --bs-navbar-color: var(--bs-secondary-color);
     --bs-navbar-hover-color: var(--bs-link-hover-color);
     --bs-navbar-active-color: var(--bs-emphasis-color);
-    --bs-navbar-brand-color: var(--bs-emphasis-color);
+    --bs-navbar-brand-color: #e9f7ef;
     --bs-navbar-brand-hover-color: var(--bs-link-hover-color);
   }
 
   .navbar-light {
-    background: var(--bs-body-bg);
-    border-color: var(--bs-border-color);
+    background: rgba(10, 26, 20, 0.94);
+    border-bottom-color: $dm-border;
+    border-top-color: $dm-success;
   }
 
   .navbar .dropdown-menu .dropdown-item {
@@ -96,31 +221,90 @@
 
     &:hover {
       color: var(--bs-primary);
-      background-color: var(--bs-tertiary-bg);
+      background-color: $dm-surface-elevated;
     }
 
     &.active,
     &:focus {
-      color: var(--bs-body-color);
+      color: #fff;
+      background-color: $dm-surface-elevated;
     }
+  }
+
+  .dropdown-menu {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+  }
+
+  .footer {
+    background-color: #0d221a;
+    border-top-color: $dm-border;
   }
 
   .footer a,
   .footer .theme-toggle {
-    border-bottom-color: var(--bs-border-color);
+    border-bottom-color: $dm-border;
     color: var(--bs-body-color);
+
+    &:hover {
+      color: $dm-primary;
+      border-bottom-color: $dm-primary;
+    }
   }
 
   //----------------------------------------------------------------------------
-  // Sidebar (already dark; just ensure consistency)
+  // Sidebar (deep forest command rail)
   //----------------------------------------------------------------------------
 
   .admin-sidebar > .list-group > .list-group-item {
     background: $sidebar-bg;
+    border-color: #164633;
   }
 
   .fake-sidebar .list-group-item {
     background: $sidebar-bg;
+    border-right-color: rgba($dm-success, 0.22);
+  }
+
+  //----------------------------------------------------------------------------
+  // Cards, Modals & List Groups
+  //----------------------------------------------------------------------------
+
+  .card {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
+
+  .card-header {
+    background-color: $dm-surface-elevated;
+    border-bottom-color: $dm-border;
+  }
+
+  .modal-content {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  }
+
+  .modal-header,
+  .modal-footer {
+    border-color: $dm-border;
+  }
+
+  .list-group {
+    --bs-list-group-active-color: var(--bs-primary-text-emphasis);
+    --bs-list-group-active-bg: var(--bs-primary-bg-subtle);
+    --bs-list-group-active-border-color: var(--bs-primary-border-subtle);
+  }
+
+  .list-group-item {
+    background-color: $dm-surface;
+    border-color: $dm-border;
+  }
+
+  .list-group-item.active a {
+    color: inherit;
   }
 
   //----------------------------------------------------------------------------
@@ -128,24 +312,34 @@
   //----------------------------------------------------------------------------
 
   .table {
-    background: var(--bs-body-bg);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: #{$dm-border};
+
+    background: $dm-surface;
   }
 
   thead,
   .thead {
-    background: var(--bs-body-bg);
+    background: $dm-surface-elevated;
+    border-bottom-color: $dm-success;
+  }
+
+  .table > thead > tr > th,
+  .draw-container .thead {
+    color: #b7e3c9;
   }
 
   .table > tbody > tr:hover td {
-    background-color: var(--bs-tertiary-bg);
+    background-color: rgba($dm-success, 0.08);
 
     .hide-underline {
-      border-bottom-color: var(--bs-tertiary-bg);
+      border-bottom-color: rgba($dm-success, 0.08);
     }
   }
 
   .table.hide-hover > tbody > tr:hover td .hide-underline {
-    border-bottom-color: var(--bs-border-color);
+    border-bottom-color: $dm-border;
   }
 
   //----------------------------------------------------------------------------
@@ -158,7 +352,7 @@
 
   .vue-draggable.allocation-unavailable,
   .btn.allocation-unavailable {
-    background-color: #{shade-color($body-bg-dark, 28%)};
+    background-color: #08140f;
     color: var(--bs-secondary-color);
   }
 
@@ -173,11 +367,11 @@
 
   .check-in-group-action {
     --bs-btn-color: var(--bs-body-color);
-    --bs-btn-bg: var(--bs-secondary-bg);
-    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-bg: #{$dm-surface-elevated};
+    --bs-btn-border-color: #{$dm-border};
     --bs-btn-hover-color: var(--bs-emphasis-color);
-    --bs-btn-hover-bg: var(--bs-tertiary-bg);
-    --bs-btn-hover-border-color: var(--bs-secondary-color);
+    --bs-btn-hover-bg: #1c4132;
+    --bs-btn-hover-border-color: #{$dm-primary};
   }
   @each $status in success, secondary {
 
@@ -186,11 +380,11 @@
       background-color: var(--bs-#{$status}-bg-subtle) !important;
     }
   }
-  @each $status, $color in (viable: $dm-success, not-viable: $dm-primary) {
+  @each $status, $color in (viable: $dm-success, not-viable: $dm-info) {
     $stripe: mix($color, $body-bg-dark, 26%);
 
     .#{$status}-checkins-team {
-      background: repeating-linear-gradient(45deg, var(--bs-secondary-bg) 0 10px, $stripe 10px 20px);
+      background: repeating-linear-gradient(45deg, $dm-surface-elevated 0 10px, $stripe 10px 20px);
     }
   }
 
@@ -200,11 +394,11 @@
 
   .vue-droppable,
   .vue-droppable.vue-droppable-parent {
-    background: var(--bs-secondary-bg);
+    background: $dm-surface;
   }
 
   .draggable-panel.vue-draggable {
-    --panel-border-color: var(--bs-border-color);
+    --panel-border-color: #{$dm-border};
   }
 
   //----------------------------------------------------------------------------
@@ -222,28 +416,28 @@
 
   .btn-light {
     --bs-btn-color: var(--bs-body-color);
-    --bs-btn-bg: var(--bs-secondary-bg);
-    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-bg: #{$dm-surface-elevated};
+    --bs-btn-border-color: #{$dm-border};
     --bs-btn-hover-color: var(--bs-emphasis-color);
-    --bs-btn-hover-bg: var(--bs-tertiary-bg);
-    --bs-btn-hover-border-color: var(--bs-secondary-color);
+    --bs-btn-hover-bg: #1c4132;
+    --bs-btn-hover-border-color: #{$dm-primary};
     --bs-btn-active-color: var(--bs-emphasis-color);
-    --bs-btn-active-bg: var(--bs-tertiary-bg);
-    --bs-btn-active-border-color: var(--bs-secondary-color);
+    --bs-btn-active-bg: #1c4132;
+    --bs-btn-active-border-color: #{$dm-primary};
     --bs-btn-disabled-color: var(--bs-secondary-color);
-    --bs-btn-disabled-bg: var(--bs-secondary-bg);
-    --bs-btn-disabled-border-color: var(--bs-border-color);
+    --bs-btn-disabled-bg: #{$dm-surface-elevated};
+    --bs-btn-disabled-border-color: #{$dm-border};
   }
 
   .text-bg-light {
     color: var(--bs-body-color) !important;
-    background-color: var(--bs-secondary-bg) !important;
+    background-color: $dm-surface-elevated !important;
   }
 
   .table-secondary {
-    --bs-table-bg: var(--bs-secondary-bg);
+    --bs-table-bg: #{$dm-surface-elevated};
     --bs-table-color: var(--bs-emphasis-color);
-    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-border-color: #{$dm-border};
   }
 
   .table-success {
@@ -260,13 +454,26 @@
   // Forms
   //----------------------------------------------------------------------------
 
+  .form-control,
+  .form-select {
+    background-color: #0d2018;
+    border-color: $dm-border;
+    color: #e6f2eb;
+
+    &:focus {
+      background-color: #0f261c;
+      border-color: $dm-primary;
+      color: #f2fbf6;
+    }
+  }
+
   .errorlist,
   label.error {
     color: var(--bs-danger);
   }
 
   .checkInForm {
-    border-color: var(--bs-border-color);
+    border-color: $dm-border;
   }
 
   //----------------------------------------------------------------------------
@@ -274,11 +481,12 @@
   //----------------------------------------------------------------------------
 
   .popover {
-    --bs-popover-bg: var(--bs-body-bg);
+    --bs-popover-bg: #{$dm-surface};
+    --bs-popover-border-color: #{$dm-border};
   }
 
   .tooltip-trigger {
-    border-bottom-color: var(--bs-border-color);
+    border-bottom-color: $dm-border;
   }
 
   //----------------------------------------------------------------------------
@@ -286,7 +494,7 @@
   //----------------------------------------------------------------------------
 
   .slideover-info {
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.45);
   }
 
   //----------------------------------------------------------------------------
@@ -297,7 +505,7 @@
 
     .axis path,
     .axis line {
-      stroke: var(--bs-border-color);
+      stroke: $dm-border;
     }
   }
 
@@ -305,17 +513,21 @@
 
     .tick line,
     .axis line {
-      stroke: var(--bs-border-color);
+      stroke: $dm-border;
     }
   }
 
   .d3-hover-black:hover {
-    fill: var(--bs-body-color);
+    fill: var(--bs-emphasis-color);
   }
 
   //----------------------------------------------------------------------------
   // Progress bars
   //----------------------------------------------------------------------------
+
+  .progress {
+    background-color: $dm-surface-elevated;
+  }
 
   .progress-empty span {
     color: var(--bs-body-color);
@@ -346,35 +558,25 @@
   //----------------------------------------------------------------------------
 
   .item-submit.bg-body:hover {
-    background-color: var(--bs-tertiary-bg) !important;
+    background-color: $dm-surface-elevated !important;
   }
 
   .item-submit[class*="text-bg-"]:hover {
-    filter: brightness(1.05);
+    filter: brightness(1.06);
   }
 
   //----------------------------------------------------------------------------
-  // Active list-group items
+  // Parliamentary sides (zero purple)
   //----------------------------------------------------------------------------
-
-  .list-group {
-    --bs-list-group-active-color: var(--bs-primary-text-emphasis);
-    --bs-list-group-active-bg: var(--bs-primary-bg-subtle);
-    --bs-list-group-active-border-color: var(--bs-primary-border-subtle);
-  }
-
-  .list-group-item.active a {
-    color: inherit;
-  }
-  @each $side, $color in (aff: $aff, neg: $neg, og: $og, oo: $oo, cg: $cg, co: $co) {
+  @each $side, $color in (aff: $dm-info, neg: $dm-danger, og: $dm-success, oo: $dm-warning, cg: #4db8e8, co: #ff6b93) {
 
     .text-#{$side} {
-      color: tint-color($color, 40%);
+      color: tint-color($color, 25%);
     }
   }
 
   //----------------------------------------------------------------------------
-  // Text color utilities (use lighter accents)
+  // Text color utilities (high-contrast Neo-Hilal accents)
   //----------------------------------------------------------------------------
 
   .text-primary {

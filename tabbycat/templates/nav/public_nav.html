@@ -8,7 +8,7 @@
 {% endif %}
 {% if pref.break_category_tabs_released %}
   {% for category in tournament.break_categories_nongeneral %}
-    <li>
+    <li class="nav-item">
       <a class="nav-link" href="{% tournamenturl 'standings-public-tab-break-category' category=category.slug %}">
         {% blocktrans trimmed with category=category.name %}
           {{ category }} Teams
@@ -25,7 +25,7 @@
 {% if pref.speaker_category_tabs_released %}
   {% for category in tournament.speakercategory_set.all %}
     {% if category.public %}
-      <li>
+      <li class="nav-item">
         <a class="nav-link" href="{% tournamenturl 'standings-public-tab-speaker-category' category=category.slug %}">
           {% blocktrans trimmed with category=category.name %}
             {{ category }} Speakers
@@ -121,11 +121,11 @@
 <!-- RESULTS RELEASES -->
 {% if pref.public_results and tournament.rounds_with_released_results %}
   <li class="nav-item dropdown {% if results_nav %}active{% endif %}">
-    <a class="nav-link dropdown-toggle" href="#" id="roundsDrop"
+    <a class="nav-link dropdown-toggle" href="#" id="resultsRoundsDrop"
        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
        {% trans "Results" %}
     </a>
-    <div class="dropdown-menu" aria-labelledby="roundsDrop">
+    <div class="dropdown-menu" aria-labelledby="resultsRoundsDrop">
       {% for r in tournament.rounds_with_released_results %}
         <a class="dropdown-item" href="{% roundurl 'results-public-round' r %}">
           {{ r.name }}
@@ -172,7 +172,7 @@
   </li>
 {% endif %}
 {% if pref.public_team_standings and current_round.prev and not pref.team_tab_released %}
-  <li>
+  <li class="nav-item">
     <a class="nav-link" href="{% tournamenturl 'standings-public-teams-current' %}">{% trans "Standings" %}</a>
   </li>
 {% endif %}
@@ -208,11 +208,11 @@
     </li>
   {% elif tournament.current_rounds|length > 1 %}
     <li class="nav-item dropdown {% if enter_ballots_nav %}active{% endif %}">
-      <a class="nav-link dropdown-toggle" href="#" id="roundsDrop"
+      <a class="nav-link dropdown-toggle" href="#" id="ballotRoundsDrop"
          data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
          {% trans "Enter Ballot" %}
       </a>
-      <div class="dropdown-menu" aria-labelledby="roundsDrop">
+      <div class="dropdown-menu" aria-labelledby="ballotRoundsDrop">
         {% for r in tournament.current_rounds %}
           <a class="dropdown-item" href="{% roundurl 'results-public-ballot-submission-index' r %}">
             {{ r.name }}

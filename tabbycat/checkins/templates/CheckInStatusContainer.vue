@@ -536,187 +536,275 @@ const setNameDisplay = (useCodeNames) => {
   }
 }
 
+const showStatusDetails = ref(false)
+const statusStripDismissed = ref(false)
+
+const hasPartialTeamNote = computed(() =>
+  !isForVenues.value && speakerGroupings.value.Team && !peopleFilterByType.value.Adjudicators,
+)
+
 const forAdmin = toRef(props, 'forAdmin')
 </script>
 
 <template>
   <div>
+    <!-- Consolidated compact HUD status strip -->
     <div
-      v-if="!isForVenues && speakerGroupings.Team && !peopleFilterByType.Adjudicators"
-      class="alert alert-info"
+      v-if="!statusStripDismissed || copyStatus"
+      class="tc-hud-card tc-status-strip mb-3 d-print-none"
     >
-      {{ gettext('The checked-in count includes partial teams missing at most one substantive speaker. Partial teams keep their distinct pattern.') }}
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 small">
+          <span
+            class="tc-live-dot"
+            aria-hidden="true"
+          />
+          <span class="tc-pixel-badge tc-pixel-badge-emerald tc-pixel-font">
+            {{ gettext('LIVE') }}
+          </span>
+          <span
+            v-if="copyStatus"
+            class="fw-medium text-success"
+            role="status"
+          >
+            {{ copyStatus }}
+          </span>
+          <span
+            v-else
+            class="text-muted"
+          >
+            {{ gettext('Live-updating check-ins') }}
+            <template v-if="hasPartialTeamNote">
+              · {{ gettext('Includes viable partial teams') }}
+            </template>
+          </span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button
+            v-if="!statusStripDismissed"
+            type="button"
+            class="btn btn-sm btn-link text-decoration-none p-0 small"
+            :aria-expanded="showStatusDetails"
+            @click="showStatusDetails = !showStatusDetails"
+          >
+            {{ showStatusDetails ? gettext('Hide details') : gettext('Details') }}
+          </button>
+          <button
+            v-if="!statusStripDismissed"
+            type="button"
+            class="btn-close btn-close-sm"
+            :aria-label="gettext('Dismiss')"
+            @click="statusStripDismissed = true"
+          />
+        </div>
+      </div>
+      <div
+        v-if="showStatusDetails && !statusStripDismissed"
+        class="px-3 pb-2 pt-2 border-top small text-muted"
+      >
+        <div class="mb-1">
+          {{ gettext('This page will live-update with new check-ins as they occur although the initial list may be up to a minute old.') }}
+        </div>
+        <div v-if="hasPartialTeamNote">
+          {{ gettext('The checked-in count includes partial teams missing at most one substantive speaker. Partial teams keep their distinct pattern.') }}
+        </div>
+      </div>
     </div>
 
     <div
-      v-if="resultCount === 0 && isForVenues"
-      class="alert alert-info"
-    >
-      {{ gettext('No matching rooms found.') }}
-    </div>
-    <div
-      v-if="resultCount === 0 && !isForVenues"
-      class="alert alert-info"
-    >
-      {{ gettext('No matching people found.') }}
-    </div>
-    <div class="alert alert-info">
-      {{ gettext('This page will live-update with new check-ins as they occur although the initial list may be up to a minute old.') }}
-    </div>
-
-    <div
-      v-if="copyStatus"
-      class="alert alert-info"
+      v-if="resultCount === 0"
+      class="alert alert-info py-2 px-3 small mb-3"
       role="status"
     >
-      {{ copyStatus }}
+      {{ isForVenues ? gettext('No matching rooms found.') : gettext('No matching people found.') }}
     </div>
-    <div
-      v-if="!isForVenues"
-      class="text-end mb-3"
-    >
-      <button
-        type="button"
-        class="btn btn-outline-primary"
-        :disabled="absentParticipants.length === 0"
-        :title="gettext('Copy absent participants matching the participant filter and search')"
-        @click="copyAbsentParticipants"
-      >
-        {{ gettext('Copy Absent') }}
-      </button>
-    </div>
+
     <textarea
       v-if="copyFallback"
       :value="copyFallback"
       :aria-label="gettext('Absent participants')"
-      class="form-control mb-3"
+      class="form-control tc-mono small mb-3"
       rows="6"
       readonly
       @focus="$event.target.select()"
     />
 
-    <div class="mb-3 d-print-none">
-      <search-input
-        id="checkin-search"
-        v-model="searchText"
-        :label="gettext('Search check-ins')"
-        :placeholder="gettext('Start typing to search')"
-      />
-
-      <small
-        class="form-text text-muted"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <template v-if="searchQuery">
-          {{ resultCount }} {{ ngettext('result', 'results', resultCount) }}
-        </template>
-      </small>
-    </div>
-    <div class="check-in-controls d-lg-flex justify-content-lg-between mb-3">
-      <div class="btn-group mb-md-0 mb-3">
-        <button
-          v-for="(optionState, optionKey) in filterByPresence"
-          :key="optionKey"
-          type="button"
-          :class="['btn btn-outline-primary', optionState ? 'active' : '']"
-          @click="setListContext('filterByPresence', optionKey, !optionState)"
-        >
-          <span v-if="optionKey === 'All'">{{ gettext('All') }}</span>
-          <svg-icon
-            v-if="optionKey === 'Absent'"
-            name="x"
+    <!-- Filter & Search HUD Toolbar Dock -->
+    <div class="tc-toolbar-dock tc-hud-card mb-3 d-print-none">
+      <div class="d-flex flex-wrap align-items-center gap-2 pb-2 tc-dock-top w-100">
+        <div class="flex-grow-1">
+          <search-input
+            id="checkin-search"
+            v-model="searchText"
+            :label="gettext('Search check-ins')"
+            :placeholder="gettext('Start typing to search')"
           />
-          <svg-icon
-            v-if="optionKey === 'Present'"
-            name="check"
-          />
-          {{ stats[optionKey] }}
-        </button>
-      </div>
-
-      <div
-        v-if="!isForVenues && (forAdmin || hasBreakingData)"
-        class="btn-group mb-md-0 mb-3"
-      >
-        <button
-          v-for="option in filterByTypeOptions"
-          :key="option.key"
-          type="button"
-          :class="['btn btn-outline-primary', option.state ? 'active' : '']"
-          @click="setListContext('filterByType', option.key, !option.state)"
-        >
-          {{ gettext(peopleFilterNames[option.key]) }}
-        </button>
-      </div>
-
-      <div
-        v-if="!isForVenues"
-        class="btn-group mb-md-0 mb-3"
-      >
-        <button
-          v-for="(optionState, optionKey) in speakerGroupings"
-          :key="optionKey"
-          type="button"
-          :class="['btn btn-outline-primary', optionState ? 'active' : '']"
-          @click="setListContext('speakerGroupings', optionKey, !optionState)"
-        >
-          {{ gettext(speakerGroupingNames[optionKey]) }}
-        </button>
-      </div>
-
-      <div
-        v-if="forAdmin && !isForVenues && canToggleNames"
-        class="btn-group mb-md-0 mb-3"
-      >
-        <button
-          type="button"
-          :class="['btn btn-outline-secondary', !showCodeNames ? 'active' : '']"
-          @click="setNameDisplay(false)"
-        >
-          {{ gettext('Real Names') }}
-        </button>
-        <button
-          type="button"
-          :class="['btn btn-outline-secondary', showCodeNames ? 'active' : '']"
-          @click="setNameDisplay(true)"
-        >
-          {{ gettext('Code Names') }}
-        </button>
-      </div>
-
-      <div
-        class="btn-group mb-md-0 mb-3"
-        role="group"
-        :aria-label="gettext('Order')"
-      >
+        </div>
         <span
-          class="btn btn-outline-primary d-flex align-items-center pe-none"
-          aria-hidden="true"
+          v-if="searchQuery"
+          class="tc-pixel-badge tc-pixel-badge-teal"
+          aria-live="polite"
+          aria-atomic="true"
         >
-          {{ gettext('Order') }}
+          <span class="tc-mono">{{ resultCount }}</span>
+          {{ ngettext('result', 'results', resultCount) }}
         </span>
         <button
-          v-for="(optionState, optionKey) in sortByGroup"
-          :key="optionKey"
+          v-if="!isForVenues"
           type="button"
-          :class="['btn btn-outline-primary', optionState ? 'active' : '']"
-          @click="setListContext('sortByGroup', optionKey, !optionState)"
+          class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
+          :disabled="absentParticipants.length === 0"
+          :title="gettext('Copy absent participants matching the participant filter and search')"
+          @click="copyAbsentParticipants"
         >
-          {{ optionKey }}
+          <svg-icon name="copy" />
+          {{ gettext('Copy Absent') }}
         </button>
+      </div>
+
+      <div class="check-in-controls tc-filter-grid w-100">
+        <div class="tc-toolbar-group tc-filter-group">
+          <div class="tc-hud-section-title mb-0">
+            {{ gettext('Presence') }}
+          </div>
+          <div
+            class="btn-group btn-group-sm"
+            role="group"
+            :aria-label="gettext('Presence')"
+          >
+            <button
+              v-for="(optionState, optionKey) in filterByPresence"
+              :key="optionKey"
+              type="button"
+              :class="['btn btn-outline-primary d-inline-flex align-items-center gap-1', optionState ? 'active' : '']"
+              @click="setListContext('filterByPresence', optionKey, !optionState)"
+            >
+              <span v-if="optionKey === 'All'">{{ gettext('All') }}</span>
+              <svg-icon
+                v-if="optionKey === 'Absent'"
+                name="x"
+              />
+              <svg-icon
+                v-if="optionKey === 'Present'"
+                name="check"
+              />
+              <span
+                v-if="stats[optionKey] !== ''"
+                class="tc-mono"
+              >{{ stats[optionKey] }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          v-if="!isForVenues && (forAdmin || hasBreakingData)"
+          class="tc-toolbar-group tc-filter-group"
+        >
+          <div class="tc-hud-section-title mb-0">
+            {{ gettext('Type') }}
+          </div>
+          <div
+            class="btn-group btn-group-sm flex-wrap"
+            role="group"
+            :aria-label="gettext('Type')"
+          >
+            <button
+              v-for="option in filterByTypeOptions"
+              :key="option.key"
+              type="button"
+              :class="['btn btn-outline-primary', option.state ? 'active' : '']"
+              @click="setListContext('filterByType', option.key, !option.state)"
+            >
+              {{ gettext(peopleFilterNames[option.key]) }}
+            </button>
+          </div>
+        </div>
+
+        <div
+          v-if="!isForVenues"
+          class="tc-toolbar-group tc-filter-group"
+        >
+          <div class="tc-hud-section-title mb-0">
+            {{ gettext('Grouping') }}
+          </div>
+          <div
+            class="btn-group btn-group-sm"
+            role="group"
+            :aria-label="gettext('Grouping')"
+          >
+            <button
+              v-for="(optionState, optionKey) in speakerGroupings"
+              :key="optionKey"
+              type="button"
+              :class="['btn btn-outline-primary', optionState ? 'active' : '']"
+              @click="setListContext('speakerGroupings', optionKey, !optionState)"
+            >
+              {{ gettext(speakerGroupingNames[optionKey]) }}
+            </button>
+          </div>
+        </div>
+
+        <div
+          v-if="forAdmin && !isForVenues && canToggleNames"
+          class="tc-toolbar-group tc-filter-group"
+        >
+          <div class="tc-hud-section-title mb-0">
+            {{ gettext('Names') }}
+          </div>
+          <div
+            class="btn-group btn-group-sm"
+            role="group"
+            :aria-label="gettext('Names')"
+          >
+            <button
+              type="button"
+              :class="['btn btn-outline-secondary', !showCodeNames ? 'active' : '']"
+              @click="setNameDisplay(false)"
+            >
+              {{ gettext('Real Names') }}
+            </button>
+            <button
+              type="button"
+              :class="['btn btn-outline-secondary', showCodeNames ? 'active' : '']"
+              @click="setNameDisplay(true)"
+            >
+              {{ gettext('Code Names') }}
+            </button>
+          </div>
+        </div>
+
+        <div class="tc-toolbar-group tc-filter-group">
+          <div class="tc-hud-section-title mb-0">
+            {{ gettext('Order') }}
+          </div>
+          <div
+            class="btn-group btn-group-sm flex-wrap"
+            role="group"
+            :aria-label="gettext('Order')"
+          >
+            <button
+              v-for="(optionState, optionKey) in sortByGroup"
+              :key="optionKey"
+              type="button"
+              :class="['btn btn-outline-primary', optionState ? 'active' : '']"
+              @click="setListContext('sortByGroup', optionKey, !optionState)"
+            >
+              {{ optionKey }}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
     <div
       v-for="[grouper, entities] in visibleGroups"
       :key="grouper"
-      class="card mt-1"
+      class="card tc-hud-card mt-2"
     >
       <div class="card-body p-0">
         <div class="row g-0">
           <div class="col-12 col-md-3 col-lg-2 d-flex flex-nowrap align-items-center">
-            <div class="me-auto strong my-1 px-2">
+            <div class="me-auto fw-semibold my-1 px-2">
               {{ grouper }}
             </div>
             <button
@@ -764,37 +852,13 @@ const forAdmin = toRef(props, 'forAdmin')
                     </button>
                     <div
                       v-if="!entity.status && entity.identifier[0] && isEntityLocked(entity)"
-                      class="col-auto text-center d-flex align-items-center"
+                      class="col-auto px-2 text-center d-flex align-items-center"
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 200 200"
-                        style="height: 24px;"
-                      ><linearGradient id="a11"><stop
-                        offset="0"
-                        stop-color="#fff"
-                        stop-opacity="0"
-                      /><stop
-                        offset="1"
-                        stop-color="#fff"
-                      /></linearGradient><circle
-                        fill="none"
-                        stroke="url(#a11)"
-                        stroke-width="30"
-                        stroke-linecap="round"
-                        stroke-dasharray="0 44 0 44 0 44 0 44 0 360"
-                        cx="100"
-                        cy="100"
-                        r="70"
-                        transform-origin="center"
-                      ><animateTransform
-                        type="rotate"
-                        attributeName="transform"
-                        calcMode="discrete"
-                        dur="2"
-                        values="360;324;288;252;216;180;144;108;72;36"
-                        repeatCount="indefinite"
-                      /></circle></svg>
+                      <span
+                        class="spinner-border spinner-border-sm text-light"
+                        role="status"
+                        aria-hidden="true"
+                      />
                     </div>
                     <div
                       v-if="!entity.identifier[0]"
@@ -807,7 +871,7 @@ const forAdmin = toRef(props, 'forAdmin')
                     <button
                       v-if="entity.status"
                       type="button"
-                      class="check-in-chip-action col-auto p-2"
+                      class="check-in-chip-action col-auto p-2 tc-mono"
                       :aria-label="tct('Undo check-in for %s', [entity.name])"
                       :title="gettext('Click to undo a check-in')"
                       @click="checkInOrOutIdentifiers(entity.identifier, false)"
@@ -818,7 +882,7 @@ const forAdmin = toRef(props, 'forAdmin')
                   <template v-if="!forAdmin">
                     <div
                       v-if="entity.status"
-                      class="col-auto p-2 text-center"
+                      class="col-auto p-2 text-center tc-mono"
                     >
                       {{ lastSeenTime(entity.status.time) }}
                     </div>
@@ -832,3 +896,34 @@ const forAdmin = toRef(props, 'forAdmin')
     </div>
   </div>
 </template>
+
+<style scoped>
+.tc-toolbar-dock {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.tc-dock-top {
+  border-bottom: 1px solid var(--bs-border-color, #d5e5dc);
+}
+
+.tc-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+}
+
+.tc-filter-group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.btn-close-sm {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0.25rem;
+}
+</style>

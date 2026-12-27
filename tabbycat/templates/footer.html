@@ -2,118 +2,79 @@
 {% get_current_language as LANGUAGE_CODE %}
 
 {% cache 600 footer tournament LANGUAGE_CODE %}
-<div class="row mt-3">
+<div class="py-3 small">
+  <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3">
 
-  <div class="navbar navbar-light container-fluid small">
-
-    <div class="row mt-3 mb-2">
-
-      <div class="col-lg-6 col-md-5">
-        <h6 class="d-inline-block">
-          {% if tournament and tabbycat_codename %}
-            {% blocktrans trimmed %}{{ tournament }} runs on Tabbycat {{ tabbycat_version }} ({{ tabbycat_codename }}) {% endblocktrans %}
-          {% else %}
-            {% blocktrans trimmed %}This site runs on Tabbycat {{ tabbycat_version }} ({{ tabbycat_codename }}) {% endblocktrans %}
-          {% endif %}
-        </h6>
-        <p class="text-muted">
-          {% blocktrans trimmed %}
-            Tabbycat is an open-source project developed by volunteers and is free to use.
-          {% endblocktrans %}
-          {% if tournament and tournament.billable_teams > 0 %}
-            {% blocktrans trimmed with amount=tournament.billable_teams %}
-              For a tournament of this size, we suggest <a href="https://opencollective.com/tabbycat/contribute/licensing-29466/checkout?amount={{ amount }}">a donation of <strong>${{ amount }}</strong></a>.
-            {% endblocktrans %}
-            <a href="https://opencollective.com/tabbycat">
-              {% trans "Learn more about donating." %}
-            </a>
-          {% else %}
-            {% blocktrans trimmed %}
-              <a href="https://opencollective.com/tabbycat">Donations to Tabbycat from individuals or organisations</a> are much appreciated and help us to continue to develop, support, and maintain Tabbycat.
-            {% endblocktrans %}
-          {% endif %}
-        </p>
+    <div class="d-flex flex-column gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
+        {% include "nav/yesilay_logo.html" with height=26 alt="Yeşilay" class="flex-shrink-0" %}
+        <span class="text-muted" aria-hidden="true">&times;</span>
+        <img src="{% static 'logo.svg' %}" width="24" height="24" alt="Tabbycat" class="flex-shrink-0 rounded-1" />
+        <span class="tc-brand-chip tc-mono">
+          <span class="tc-live-dot" aria-hidden="true"></span>
+          115 YEDAM
+        </span>
       </div>
-
-      <div class="col-lg-4 col-md-4 mt-2 mt-md-0">
-        <h6 class="d-inline-block">{% blocktrans trimmed %}Still timing debates with the stopwatch app?{% endblocktrans %}</h6>
-        <p class="text-muted">
-          {% blocktrans trimmed %}
-            Using an app designed for debate timekeeping makes speaking and adjudicating easier!
-            Check out <a href="https://itunes.apple.com/app/apple-store/id1156065589?pt=814172&ct=Tabbycat%20Installs&mt=8">Timekept</a> (iPhone/iPad)
-            or <a href="https://play.google.com/store/apps/details?id=net.czlee.debatekeeper&referrer=utm_source%3Dtabbycat%26utm_medium%3Dfooter">Debatekeeper</a> (Android).
+      <p class="text-muted mb-0">
+        {% if tournament %}
+          {% blocktrans trimmed with tournament=tournament version=tabbycat_version %}
+            {{ tournament }} — Türkiye Yeşilay Cemiyeti Münazara &amp; Tabülasyon Arayüzü · Tabbycat v{{ version }} altyapısıyla
           {% endblocktrans %}
-        </p>
-      </div>
-
-      <div class="col-lg-2 col-md-3 mt-2 mt-md-0">
-        <h6 class="d-inline-block">{% blocktrans trimmed %}Our Organisation{% endblocktrans %}</h6>
-        <p class="text-muted">
-          {% blocktrans trimmed %}
-            Tabbycat is supported by the <a href="https://tabbycat-debate.org/">Tabbycat Debate Association</a>, a non-profit for advancing open debate technology.
+        {% else %}
+          {% blocktrans trimmed with version=tabbycat_version %}
+            Türkiye Yeşilay Cemiyeti Münazara &amp; Tabülasyon Arayüzü · Tabbycat v{{ version }} altyapısıyla
           {% endblocktrans %}
-        </p>
-      </div>
+        {% endif %}
+      </p>
+    </div>
 
-     <div class="w-100"></div>
-
-      <div class="col mt-2">
-        <ul class="nav justify-content-center">
-          <li class="nav-item p-2">
-            <button class="theme-toggle btn btn-link nav-link p-0 d-inline-block" id="theme-toggle" type="button">
-              <span class="theme-option" data-theme-option="light">
-                <i data-icon="sun" aria-hidden="true"></i>
-                <span class="visually-hidden">{% trans "Light theme" %}</span>
-              </span>
-              <span class="theme-option" data-theme-option="dark">
-                <i data-icon="moon" aria-hidden="true"></i>
-                <span class="visually-hidden">{% trans "Dark theme" %}</span>
-              </span>
-              <span class="theme-option" data-theme-option="auto">
-                <i data-icon="monitor" aria-hidden="true"></i>
-                <span class="visually-hidden">{% trans "System theme" %}</span>
-              </span>
-              {% trans "Theme" %}
-            </button>
-          </li>
-          <li class="nav-item p-2">
-            <i data-icon="globe"></i>
-            <a class="nav-link p-0 d-inline-block" href="#" data-bs-toggle="modal" data-bs-target="#setLanguageModal">
-              {% trans "Language" as local_language_label %}
-              Language {% if LANGUAGE_CODE != 'en' and local_language_label != "Language" %} / {{ local_language_label }}{% endif %}
-            </a>
-          </li>
-          <li class="nav-item p-2">
-            <i data-icon="github"></i>
-            <a class="nav-link p-0 d-inline-block" href="https://github.com/TabbycatDebate/tabbycat/">
-              {% trans "GitHub" %}
-            </a>
-          </li>
-          <li class="nav-item p-2">
-            <i data-icon="book"></i>
-            <a class="nav-link p-0 d-inline-block" href="https://tabbycat.readthedocs.io/en/stable/">
-              {% trans "Documentation" %}
-            </a>
-          </li>
-          <li class="nav-item p-2">
-            <i data-icon="circle-question-mark"></i>
-            <a class="nav-link p-0 d-inline-block" href="https://tabbycat.readthedocs.io/en/stable/about/support.html">
-              {% trans "Support" %}
-            </a>
-          </li>
-          <li class="nav-item p-2">
-            <i data-icon="facebook"></i>
-            <a class="nav-link p-0 d-inline-block" href="https://www.facebook.com/TabbycatDebate/">
-              {% trans "Facebook" %}
-            </a>
-          </li>
-          <li class="nav-item p-2">
-            <i data-icon="cloud-upload"></i>
-            <a class="nav-link p-0 d-inline-block" href="https://github.com/TabbycatDebate/tabbycat#%EF%B8%8F-installation">
-              {% trans "Set Up A Copy" %}
-            </a>
-          </li>
-        </ul>
+    <div class="d-flex flex-column align-items-start align-items-lg-end gap-2">
+      <ul class="nav align-items-center gap-3">
+        <li class="nav-item">
+          <button class="theme-toggle btn btn-link nav-link p-0 d-inline-flex align-items-center gap-1" id="theme-toggle" type="button">
+            <span class="theme-option" data-theme-option="light">
+              <i data-icon="sun" aria-hidden="true"></i>
+              <span class="visually-hidden">{% trans "Light theme" %}</span>
+            </span>
+            <span class="theme-option" data-theme-option="dark">
+              <i data-icon="moon" aria-hidden="true"></i>
+              <span class="visually-hidden">{% trans "Dark theme" %}</span>
+            </span>
+            <span class="theme-option" data-theme-option="auto">
+              <i data-icon="monitor" aria-hidden="true"></i>
+              <span class="visually-hidden">{% trans "System theme" %}</span>
+            </span>
+            {% trans "Theme" %}
+          </button>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link p-0 d-inline-flex align-items-center gap-1" href="#" data-bs-toggle="modal" data-bs-target="#setLanguageModal">
+            <i data-icon="globe" aria-hidden="true"></i>
+            {% trans "Language" as local_language_label %}
+            {% if LANGUAGE_CODE != 'en' and local_language_label != "Language" %}{{ local_language_label }}{% else %}{% trans "Language" %}{% endif %}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link p-0 d-inline-flex align-items-center gap-1" href="https://tabbycat.readthedocs.io/en/stable/">
+            <i data-icon="book" aria-hidden="true"></i>
+            {% trans "Documentation" %}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link p-0 d-inline-flex align-items-center gap-1" href="https://github.com/TabbycatDebate/tabbycat/">
+            <i data-icon="github" aria-hidden="true"></i>
+            {% trans "GitHub" %}
+          </a>
+        </li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 text-muted">
+        <span class="d-inline-flex align-items-center gap-1">
+          <i data-icon="clock" aria-hidden="true"></i>
+          {% trans "Timers:" %}
+        </span>
+        <a href="https://itunes.apple.com/app/apple-store/id1156065589?pt=814172&ct=Tabbycat%20Installs&mt=8">Timekept</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://play.google.com/store/apps/details?id=net.czlee.debatekeeper&referrer=utm_source%3Dtabbycat%26utm_medium%3Dfooter">Debatekeeper</a>
       </div>
     </div>
 

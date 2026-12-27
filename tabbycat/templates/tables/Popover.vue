@@ -118,7 +118,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="popover-body">
-          <div class="list-group list-group-item-flush">
+          <div class="list-group list-group-flush">
             <div
               v-for="item in cellData.content"
               class="list-group-item"
